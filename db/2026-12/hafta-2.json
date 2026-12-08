@@ -1,0 +1,18 @@
+[
+  {
+    "id": "post_1796755871023",
+    "type": "image",
+    "title": "Test sayfa",
+    "category": "Genel",
+    "desc": "Test sayfası boş beyaz",
+    "siteUrl": "https://HEKPROYT.github.io/Testing/media/2026-12/1796755871023_10364.jpg",
+    "relUrl": "media/2026-12/1796755871023_10364.jpg",
+    "fileName": "10364.jpg",
+    "monthKey": "2026-12",
+    "monthLabel": "Aralık 2026",
+    "weekKey": "hafta-2",
+    "weekLabel": "2. Hafta",
+    "createdAt": "2026-12-08T18:51:11.023Z",
+    "dateStr": "8 Aralık 2026"
+  }
+]

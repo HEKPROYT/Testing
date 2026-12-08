@@ -6,6 +6,6 @@
   "logoUrl": "https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png",
   "bannerUrl": "https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg",
   "bannerHeight": 220,
-  "headerScrollMode": "sticky",
+  "headerScrollMode": "scroll",
   "aiEnabled": true
 }

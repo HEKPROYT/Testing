@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Paylaşım Portalı</title>
+<title>Test Pages</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root{--bg:#f6f7f9;--surface:#ffffff;--surface-2:#f9fafb;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--acc:#2563eb}
@@ -68,7 +68,7 @@ main{max-width:1100px;margin:28px auto;padding:0 20px 80px}
 </style>
 </head>
 <body>
-<header><img class="banner" src="https://HEKPROYT.github.io/Testing/media/brand-banner-1796755464403.png" alt="Banner" /><div class="head-inner"><div class="brand"><div><h1>Paylaşım Portalı</h1><p>Güncel duyurular, belgeler ve medya arşivi</p></div></div><button class="menu-trigger" onclick="toggleDrawer(true)" aria-label="Menü ve Filtreler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
+<header><img class="banner" src="https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg" alt="Banner" /><div class="head-inner"><div class="brand"><img src="https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png" alt="Logo" /><div><h1>Test Pages</h1><p>Güncel duyurular, belgeler ve medya arşivi</p></div></div><button class="menu-trigger" onclick="toggleDrawer(true)" aria-label="Menü ve Filtreler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
 <aside class="drawer" id="drawerPanel"><div class="drawer-head"><h3>Filtreler ve Arşiv</h3><button class="drawer-close" onclick="toggleDrawer(false)">✕</button></div><div class="filter-group"><label>İçerik Ara</label><input type="text" id="searchInput" placeholder="Başlık veya açıklama ara..." oninput="applySearchFilter()" /></div><div id="filterControlsWrap" style="display:none;flex-direction:column;gap:14px;"><div class="filter-group"><label>Ay Seçin</label><select id="monthSelect" onchange="onMonthChange(this.value)"></select></div><div class="filter-group"><label>Hafta Seçin</label><div class="week-list" id="weekTabs"></div></div></div></aside>
 <main><div id="feedContainer"><div class="empty">İçerikler yükleniyor...</div></div><div class="scroll-sentinel" id="scrollSentinel"></div></main>

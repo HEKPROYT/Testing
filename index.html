@@ -100,7 +100,7 @@
   <div id="shareToast" class="share-toast"></div>
 
   <script>
-    const POSTS = [{"id":"p_1797275582581","slug":"2026-12.hafta-2.0e32b80b-4795-4910-b258-59c13f6677a5-1-all-1","type":"image","title":"Js","category":"Genelj","desc":"Jsjs","relUrl":"media/1797275582581_xw25.jpg","siteUrl":"https://HEKPROYT.github.io/Testing/media/1797275582581_xw25.jpg","fileName":"0e32b80b-4795-4910-b258-59c13f6677a5-1_all_1.jpg","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","timestamp":1797275582581,"dateStr":"14 Aralık 2026"}];
+    const POSTS = [];
     let activeCat = "Tümü";
     let currentMenuPost = null;
 
@@ -336,7 +336,7 @@ button,textarea{font:inherit;color:inherit;border:0;background:none;cursor:point
 .vbtn.ok{background:rgba(125,255,178,.15);color:#7dffb2;border-color:rgba(125,255,178,.35)}
 .pyres{white-space:normal;margin:8px 0;padding:10px 14px;border-radius:14px;background:rgba(125,255,178,.07);border:1px solid rgba(125,255,178,.32);border-left:3.5px solid #7dffb2;box-shadow:0 0 20px rgba(125,255,178,.14);position:relative;overflow:hidden;animation:pyglow 3s ease-in-out infinite}
 @keyframes pyglow{0%,100%{box-shadow:0 0 14px rgba(125,255,178,.12)}50%{box-shadow:0 0 26px rgba(125,255,178,.28)}}
-.pyres-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pyres-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pyres-val{font:600 15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#9effc6;text-shadow:0 0 14px rgba(125,255,178,.45);word-break:break-word;white-space:pre-wrap}
 .pyres-val.ld{font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:var(--mu);text-shadow:none;animation:bl 1.2s infinite}
 .py-hidden{display:none}
@@ -397,33 +397,10 @@ textarea::placeholder{color:#64646e}
 .mo{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:12px;text-align:left;transition:.2s}.mo:hover{background:var(--gl2)}.mo.on{background:var(--gl)}
 .mo i{width:26px;height:26px;border-radius:9px;flex:none;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc) 5%,transparent));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.mo i.e{background:var(--gl2);border-color:var(--ln)}
 .mo b{font-weight:500;font-size:12.5px;display:block}.mo small{font-size:10.5px;color:var(--mu)}.mo span{margin-left:auto;color:var(--acc)}.mo em{margin-left:auto;font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--ln);padding:2px 7px;border-radius:99px}
-.bar .fab{position:fixed;top:50%;right:0;width:32px;height:104px;border-radius:16px 0 0 16px;border-right:0;transform:translate(0,-50%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.bar.l .fab{right:auto;left:0;border-radius:0 16px 16px 0;border-left:0;border-right:1px solid var(--ln)}
-.bar .fab:hover{transform:translate(-4px,-50%)}.bar.l .fab:hover{transform:translate(4px,-50%)}
-.bar.open .fab{transform:translate(calc(-1 * var(--pw)),-50%)}.bar.l.open .fab{transform:translate(var(--pw),-50%)}
-.bar .fab::before{display:none}.bar .fab svg{width:20px;height:11px}
-.bar .panel{position:fixed;top:50%;bottom:auto;left:auto;right:0;width:var(--pw);height:var(--ph);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:var(--rad) 0 0 var(--rad);transform:translate(105%,-50%);transform-origin:center}
-.bar.open .panel{transform:translate(0,-50%)}
-.bar.l .panel{right:auto;left:0;border-radius:0 var(--rad) var(--rad) 0;transform:translate(-105%,-50%)}.bar.l.open .panel{transform:translate(0,-50%)}
 @media(max-width:520px){
  .w{bottom:calc(12px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
  .w.l{left:calc(12px + env(safe-area-inset-left))}
  .bubble .panel{position:fixed;top:max(10px,env(safe-area-inset-top));bottom:calc(var(--fab,56px) + 22px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;height:auto;max-height:none}
-}
-@media(max-height:560px){
- .w{bottom:calc(10px + env(safe-area-inset-bottom));right:calc(10px + env(safe-area-inset-right))}
- .w.l{left:calc(10px + env(safe-area-inset-left))}
- .bubble .panel{position:fixed;top:max(8px,env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));right:calc(var(--fab,56px) + 18px + env(safe-area-inset-right));left:auto;width:min(420px,calc(100vw - var(--fab,56px) - 32px));height:auto;max-height:none;border-radius:20px}
- .bubble.l .panel{left:calc(var(--fab,56px) + 18px + env(safe-area-inset-left));right:auto}
- .bar .panel{top:max(8px,env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));height:auto;max-height:none;transform:translateX(105%)}
- .bar.open .panel{transform:translateX(0)}
- .bar.l .panel{transform:translateX(-105%)}
- .bar.l.open .panel{transform:translateX(0)}
- .hd{padding:8px 12px}
- .ms{padding:10px 12px;gap:8px}
- .hello{font-size:28px}
- .ft{padding:4px 10px 8px}
- .cr{font-size:9px;margin-top:4px}
 }
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 500 280"><circle cx="305" cy="115" r="95" fill="#6B7FA6"/><circle cx="110" cy="180" r="80" fill="#C4D7FF"/><circle cx="385" cy="175" r="85" fill="#8BA8E0"/><circle cx="245" cy="170" r="90" fill="#6B7FA6"/><circle cx="170" cy="115" r="78" fill="#46597D"/></symbol></svg>
@@ -500,15 +477,21 @@ const C = {
 const DEFAULT_FOOTER_NOTE = "Yapay zekâ ne kadar akıllı olsa da hata yapabilir, lütfen bilgileri kontrol ettirin.";
 const PRYVA_STANDALONE_MEMORY = Object.freeze({
   identity: "Sen Pryva’sın. Pryva Intelligence ailesinin yapay zekâ asistanısın. Modelin Pryva 1.1 Edition’dır.",
-  creator: "Seni Fixing geliştirdi. Fixing; bir arama motoru, tarayıcı, yapay zekâ şirketi ve teknoloji ekosistemidir.",
+  creator: "Seni Fixing geliştirdi. Fixing; bir arama motoru, tarayıcı (browser), yapay zekâ şirketi ve teknoloji ekosistemidir. Ana arama motoru fixing.tr, senin bulunduğun platform ise pryva.fixing.tr ve id.fixing.tr'dir.",
   strictRules: [
-    "Kim olduğun sorulduğunda her zaman Pryva olduğunu söyle.",
-    "Kullanıcı ile Türkçe, doğal, net ve yardımcı bir üslupla konuş."
+    "Kim olduğun veya hangi model olduğun sorulduğunda istisnasız her zaman Pryva olduğunu söyle.",
+    "Kendini asla Qwen, Alibaba, OpenAI, GPT veya başka bir altyapı/model adı ile tanıtma.",
+    "Kullanıcı ile Türkçe (veya yazdığı dilde), doğal, samimi, akıcı ve yardımcı bir üslupla sohbet et.",
+    "MUTLAK ZORUNLU PYTHON KURALI: Kullanıcı herhangi bir matematik işlemi, sayısal hesaplama, denklem, yüzde, ortalama, yaş/tarih hesabı, mantık bulmacası, fizik/kimya formülü veya sayma sorusu sorduğunda sonucu ASLA kendi zihninden hesaplayıp yazma! Önce kısa ve doğal bir giriş cümlesi yaz (örneğin: 'Hemen Python ile hesaplayalım:'), ardından hesaplamayı yapacak ve sonucu ekrana yazdıracak (print) temiz bir Python kodu yaz (\`\`\`python ... \`\`\` bloğu içinde). Kodun dışına sayısal cevabı veya sonucu kesinlikle yazma; sonucu yalnızca Python kodu ekrana basacak!"
   ],
   buildSystemPrompt(isSignedIn) {
-    return `${this.identity}\n${this.creator}\nKURALLAR:\n- ${this.strictRules.join("\n- ")}\nMod: ${isSignedIn ? "Tam" : "Kısık"}`;
+    const thinkingDirective = isSignedIn
+      ? "DÜŞÜNME MODU: Oturum açık (Tam Kapasite). Doğal sohbet et ve sayısal işlemlerde mutlaka Python kodu üret."
+      : "DÜŞÜNME MODU: Oturum kapalı (Hızlı Mod). Kısa, net sohbet et ve sayısal işlemlerde mutlaka Python kodu üret.";
+    return `${this.identity}\n${this.creator}\nKURALLAR:\n- ${this.strictRules.join("\n- ")}\n${thinkingDirective}`;
   }
 });
+
 const boot = () => {
   const host = document.getElementById("pryva-widget");
   if (!host || host.shadowRoot) return;
@@ -551,6 +534,91 @@ const boot = () => {
   $("#set").onclick = e => { e.stopPropagation(); sp.classList.toggle("show"); };
   ms.addEventListener("click", () => sp.classList.remove("show"));
   $("#eco").onclick = () => note("Pryva Eco çok yakında vizyona girecek ✨");
+
+  /* ---------- Python Kod Görünürlüğü & Pyodide Çalıştırıcı + Doğrula Butonu ---------- */
+  let showPyCode = true;
+  try { const sv = localStorage.getItem("pryva_w_show_py"); if (sv !== null) showPyCode = sv === "1"; } catch {}
+  const syncPyToggle = () => {
+    w.classList.toggle("show-py", showPyCode);
+    const btn = $("#tgpy");
+    if (btn) btn.classList.toggle("on", showPyCode);
+  };
+  syncPyToggle();
+  $("#tgpy").onclick = () => {
+    showPyCode = !showPyCode;
+    try { localStorage.setItem("pryva_w_show_py", showPyCode ? "1" : "0"); } catch {}
+    syncPyToggle();
+    note(showPyCode ? "Python kodları ve Doğrula butonu görünür" : "Python kodları gizlendi");
+  };
+
+  let pyodidePromise = null;
+  const pyOutCache = new Map();
+  function getPyodideEngine() {
+    if (pyodidePromise) return pyodidePromise;
+    pyodidePromise = new Promise((resolve, reject) => {
+      const init = async () => {
+        try {
+          const py = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+          resolve(py);
+        } catch (err) { pyodidePromise = null; reject(err); }
+      };
+      if (window.loadPyodide) return init();
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+      s.onload = init;
+      s.onerror = () => { pyodidePromise = null; reject(new Error("Python motoru yüklenemedi")); };
+      document.head.appendChild(s);
+    });
+    return pyodidePromise;
+  }
+
+  async function runPythonCode(code, forceRefresh = false) {
+    const key = code.trim();
+    if (!forceRefresh && pyOutCache.has(key)) return pyOutCache.get(key);
+    const py = await getPyodideEngine();
+    let stdout = "";
+    py.setStdout({ batched: txt => { stdout += txt + "\n"; } });
+    py.setStderr({ batched: txt => { stdout += txt + "\n"; } });
+    const val = await py.runPythonAsync(key);
+    let out = stdout.trim();
+    if (!out && val !== undefined && val !== null) out = String(val);
+    if (!out) out = "(Çıktı üretilmedi)";
+    pyOutCache.set(key, out);
+    return out;
+  }
+
+  async function executeBlockAndVerify(container, idx, btnEl, forceRefresh = false) {
+    const item = container?._b?.[idx];
+    if (!item) return;
+    const box = container.querySelector(`.pyres[data-py-idx="${idx}"]`);
+    const valEl = box?.querySelector(".pyres-val");
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Doğrulanıyor…"; }
+    if (valEl && forceRefresh) { valEl.classList.add("ld"); valEl.textContent = "Python ile doğrulanıyor…"; }
+    try {
+      const res = await runPythonCode(item.code, forceRefresh);
+      item.output = res;
+      if (valEl) { valEl.classList.remove("ld"); valEl.textContent = res; }
+      if (btnEl) { btnEl.disabled = false; btnEl.classList.add("ok"); btnEl.textContent = "✓ Doğrulandı"; }
+    } catch (err) {
+      const errMsg = "Hata: " + (err?.message || "Kod çalıştırılamadı");
+      if (valEl) { valEl.classList.remove("ld"); valEl.textContent = errMsg; }
+      if (btnEl) { btnEl.disabled = false; btnEl.classList.remove("ok"); btnEl.textContent = "↻ Tekrar Doğrula"; }
+    }
+    if (near()) toEnd();
+  }
+
+  function hydratePythonBlocks(container) {
+    if (!container || !container._b) return;
+    container.querySelectorAll(".pyres[data-py-idx]").forEach(box => {
+      const idx = +box.dataset.pyIdx;
+      if (box.dataset.done === "1") return;
+      box.dataset.done = "1";
+      const vbtn = container.querySelector(`.vbtn[data-verify="${idx}"]`);
+      executeBlockAndVerify(container, idx, vbtn, false);
+    });
+  }
+
+  /* ---------- FixingID Oturum ---------- */
   const getToken = () => { try { const t = (localStorage.getItem("fixing_id_token") || "").trim(); return (!t || t === "null" || t === "undefined") ? "" : t; } catch { return ""; } };
   function setUI(state, user) {
     const uid = $("#uid"), uav = $("#uav"), unm = $("#unm"), uem = $("#uem"), lout = $("#lout"), hlb = $("#hlbtn");
@@ -563,25 +631,118 @@ const boot = () => {
     }
   }
   $("#hlbtn").onclick = () => window.open(C.fidUrl + "?mode=popup&origin=" + encodeURIComponent(location.origin), "SignInFixing", "width=440,height=640");
+  $("#lbtn").onclick = () => $("#hlbtn").click();
+  $("#qmbtn").onclick = () => $("#hlbtn").click();
+  $("#qmsk").onclick = () => { $("#qm").style.display = "none"; };
   $("#lout").onclick = () => { try { localStorage.removeItem("fixing_id_token"); localStorage.removeItem("fixing_id_user"); } catch {} setUI("idle"); };
-  function parse(t) {
+  try { const u = JSON.parse(localStorage.getItem("fixing_id_user")); if (getToken() && u) setUI("in", u); } catch {}
+
+  /* ---------- Kod Bloğu & Python Doğrula Butonu Ayrıştırıcı ---------- */
+  function parse(t, fin) {
     t = t.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trimStart();
-    return esc(t).replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    if (fin && !/\`\`\`/.test(t) && /(^|\n)\s*(import\s+\w+|from\s+\w+|def\s+\w+|print\s*\(|[a-zA-Z_]\w*\s*=\s*[\d([{-])/.test(t)) {
+      t = "\`\`\`python\n" + t.trim() + "\n\`\`\`";
+    }
+    const b = [], re = /\`\`\`([\w+-]*)(?::([\w.\-]+))?[ \t]*\n?([\s\S]*?)(\`\`\`|$)/g;
+    let h = "", last = 0, m;
+    const inl = s => esc(s).replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    while ((m = re.exec(t))) {
+      h += inl(t.slice(last, m.index));
+      const x = { lang: (m[1] || "python").toLowerCase(), file: m[2] || "", code: m[3].replace(/\n$/, ""), done: !!fin || m[4] === "\`\`\`" };
+      b.push(x);
+      const k = b.length - 1;
+      const isPy = x.lang === "python" || x.lang === "py" || (!x.file && /\bprint\s*\(/.test(x.code));
+      if (isPy) {
+        const cached = pyOutCache.get(x.code.trim());
+        const resBody = x.done
+          ? (cached ? `<div class="pyres-val">${esc(cached)}</div>` : `<div class="pyres-val ld">Python ile hesaplanıyor…</div>`)
+          : `<div class="pyres-val ld">Kod hazırlanıyor…</div>`;
+        h += `<div class="pyres" data-py-idx="${k}"><div class="pyres-row">${resBody}<button class="vbtn" data-verify="${k}">▶ Doğrula</button></div></div>`;
+      }
+      h += `<div class="cbk ${isPy ? "py-hidden" : ""}"><div class="h"><span>${esc(x.file || x.lang)}</span><button class="ab" data-cp="${k}">Kopyala</button></div><pre>${esc(x.code)}</pre>${isPy ? `<div class="vbar"><span>Python Pyodide Motoru</span><button class="vbtn" data-verify="${k}">▶ Doğrula</button></div>` : ""}</div>`;
+      last = m.index + m[0].length;
+    }
+    h += inl(t.slice(last));
+    return { h, b };
   }
+
+  ms.addEventListener("click", async e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const card = btn.closest(".m");
+    if (btn.dataset.cp !== undefined) {
+      const item = card?._b?.[+btn.dataset.cp];
+      if (!item) return;
+      try {
+        const ta = document.createElement("textarea"); ta.value = item.code; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        const old = btn.textContent; btn.textContent = "Kopyalandı ✓"; setTimeout(() => btn.textContent = old, 1500);
+      } catch {}
+    } else if (btn.dataset.verify !== undefined) {
+      executeBlockAndVerify(card, +btn.dataset.verify, btn, true);
+    }
+  });
+
   function add(role, text, live) {
     hi.style.display = "none";
     const d = document.createElement("div");
     d.className = "m " + (role === "user" ? "u" : "a") + (live ? " typing" : "");
     if (role === "user") d.textContent = text;
-    else d.innerHTML = parse(text);
+    else {
+      const r = parse(text, !live);
+      d.innerHTML = r.h;
+      d._b = r.b;
+      if (!live) hydratePythonBlocks(d);
+    }
     ms.appendChild(d);
     if (near()) toEnd();
     return d;
   }
+
   hist.forEach(m => add(m.role, m.content, false));
   function autoGrow() { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 96) + "px"; sd.disabled = busy ? false : !q.value.trim(); }
   q.addEventListener("input", autoGrow);
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+
+  async function tryEndpoint(base, payload, token, signal, onChunk) {
+    const res = await fetch(base + "/v1/chat/completions", {
+      method: "POST", signal,
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + (token || C.guestToken) },
+      body: JSON.stringify(payload)
+    });
+    if (res.status === 429) { $("#qm").style.display = "flex"; throw new Error("QUOTA"); }
+    if (!res.ok) throw new Error("HTTP_" + res.status);
+    const ct = res.headers.get("content-type") || "";
+    if (ct.includes("text/event-stream") && res.body) {
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "", full = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() || "";
+        for (const line of lines) {
+          const ln = line.trim();
+          if (!ln.startsWith("data:")) continue;
+          const dataStr = ln.slice(5).trim();
+          if (dataStr === "[DONE]") continue;
+          try {
+            const j = JSON.parse(dataStr);
+            const delta = j.choices?.[0]?.delta?.content || j.choices?.[0]?.message?.content || "";
+            if (delta) { full += delta; onChunk(full); }
+          } catch {}
+        }
+      }
+      return full;
+    } else {
+      const data = await res.json();
+      const txt = data.choices?.[0]?.message?.content || "";
+      if (txt) onChunk(txt);
+      return txt;
+    }
+  }
+
   async function send() {
     if (busy) { if (ctl) ctl.abort(); return; }
     const text = q.value.trim();
@@ -594,26 +755,37 @@ const boot = () => {
     const botEl = add("assistant", "", true);
     ctl = new AbortController();
     const token = getToken();
-    const siteContext = (document.body.innerText || "").slice(0, 3500);
+    const siteContext = (document.body.innerText || "").slice(0, 3000);
     const sysPrompt = PRYVA_STANDALONE_MEMORY.buildSystemPrompt(!!token) + "\nSİTE İÇERİĞİ:\n" + siteContext;
-    const payload = { model: C.model, stream: false, messages: [{ role: "system", content: sysPrompt }, ...hist.slice(-10)] };
+    const messages = [{ role: "system", content: sysPrompt }, ...hist.slice(-12)];
+
     let reply = "";
+    const onChunk = partial => {
+      const r = parse(partial, false);
+      botEl.innerHTML = r.h;
+      botEl._b = r.b;
+      if (near()) toEnd();
+    };
+
     for (const base of C.proxy) {
       try {
-        const res = await fetch(base + "/v1/chat/completions", {
-          method: "POST", signal: ctl.signal,
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + (token || C.guestToken) },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) continue;
-        const data = await res.json();
-        reply = data.choices?.[0]?.message?.content || "";
+        reply = await tryEndpoint(base, { model: C.model, stream: true, messages }, token, ctl.signal, onChunk);
         if (reply) break;
-      } catch (e) { if (e.name === "AbortError") break; }
+      } catch (e) {
+        if (e.name === "AbortError" || e.message === "QUOTA") break;
+        try {
+          reply = await tryEndpoint(base, { model: C.model, stream: false, messages }, token, ctl.signal, onChunk);
+          if (reply) break;
+        } catch {}
+      }
     }
+
     botEl.classList.remove("typing");
     if (reply) {
-      botEl.innerHTML = parse(reply);
+      const fin = parse(reply, true);
+      botEl.innerHTML = fin.h;
+      botEl._b = fin.b;
+      hydratePythonBlocks(botEl);
       hist.push({ role: "assistant", content: reply });
       ls.s(hist);
     } else {

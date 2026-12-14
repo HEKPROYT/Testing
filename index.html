@@ -1,275 +1,77 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Test Pages</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#f6f7f9;--surface:#ffffff;--surface-2:#f9fafb;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--acc:#2563eb}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.55;transition:background .2s,color .2s}
-header{background:var(--surface);border-bottom:1px solid var(--border);position:relative;}
-.banner{width:100%;height:220px;max-height:220px;object-fit:cover;display:block}
-.head-inner{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--border)}
-.brand h1{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
-.brand p{font-size:.86rem;color:var(--muted)}
-.menu-trigger{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
-.menu-trigger:hover{border-color:var(--acc)}
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;opacity:0;pointer-events:none;transition:.25s}
-.drawer-backdrop.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;width:min(340px,88vw);height:100vh;background:var(--surface);border-left:1px solid var(--border);z-index:81;padding:22px 18px;display:flex;flex-direction:column;gap:16px;transform:translateX(102%);transition:.28s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.drawer-head h3{font-size:1rem;font-weight:800}
-.drawer-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
-.filter-group label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
-.filter-group input,.filter-group select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.9rem}
-.week-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.week-btn{text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:9px 12px;border-radius:10px;font-size:.86rem;font-weight:600;cursor:pointer}
-.week-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
-main{max-width:1100px;margin:28px auto;padding:0 20px 80px}
-.section-block{margin-bottom:36px}
-.section-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.section-head h2{font-size:1.05rem;font-weight:800}
-.section-head span{font-size:.82rem;color:var(--muted);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.04);display:flex;flex-direction:column;cursor:pointer;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
-.media-wrap{width:100%;max-height:280px;background:#090b10;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.media-wrap img,.media-wrap video{width:100%;max-height:280px;object-fit:cover}
-.pdf-box{padding:26px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;gap:10px;border-bottom:1px solid var(--border);text-align:center}
-.pdf-btn{background:var(--acc);color:#fff;text-decoration:none;padding:8px 16px;border-radius:9px;font-size:.84rem;font-weight:600;display:inline-block}
-.card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
-.tag{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:700;padding:3px 10px;border-radius:999px}
-.date{color:var(--muted)}
-.card h3{font-size:1.06rem;font-weight:700}
-.card p{font-size:.9rem;color:var(--muted);white-space:pre-line}
-.empty{text-align:center;padding:60px 20px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:16px}
-.scroll-sentinel{text-align:center;padding:24px;color:var(--muted);font-size:.86rem}
-.item-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(6px);z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
-.item-modal-backdrop.open{display:flex}
-.item-modal{width:100%;max-width:680px;max-height:90vh;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.item-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
-.item-modal-head h3{font-size:1.05rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item-modal-media{background:#0b0d12;max-height:52vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.item-modal-media img,.item-modal-media video{max-width:100%;max-height:52vh;object-fit:contain}
-.item-modal-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
-.item-modal-desc{font-size:.94rem;color:var(--muted);white-space:pre-line}
-.link-copy-row{display:flex;gap:8px;align-items:center;background:var(--surface-2);border:1px solid var(--border);padding:8px 10px;border-radius:12px}
-.link-copy-row input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:.82rem;outline:none}
-.modal-actions-row{display:flex;gap:10px;flex-wrap:wrap}
-.m-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:10px 16px;border-radius:12px;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
-.m-btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
-.m-btn:hover{opacity:.92}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f3f4f6;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+    .site-banner { width: 100%; background-size: cover; background-position: center; border-bottom: 1px solid var(--border); }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 24px;  backdrop-filter: blur(12px); }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .site-logo { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+    .site-logo-fallback { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+    .site-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .site-sub { font-size: 0.86rem; color: var(--muted); }
+    .search-input { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.9rem; min-width: 230px; outline: none; }
+    .search-input:focus { border-color: var(--accent); }
+    .main-wrap { max-width: 1080px; margin: 28px auto; padding: 0 20px 80px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .cat-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-2px); }
+    .card-media { width: 100%; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow: hidden; }
+    .card-media img { width: 100%; max-height: 280px; object-fit: cover; display: block; cursor: zoom-in; }
+    .card-media video { width: 100%; max-height: 280px; display: block; background: #000; }
+    .pdf-box { padding: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pdf-btn { padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
+    .card-tag { padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    .card-title { font-size: 1.06rem; font-weight: 700; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; }
+  </style>
 </head>
 <body>
-<header><img class="banner" src="https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg" alt="Banner" /><div class="head-inner"><div class="brand"><img src="https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png" alt="Logo" /><div><h1>Test Pages</h1><p>Güncel duyurular, belgeler ve medya arşivi</p></div></div><button class="menu-trigger" onclick="toggleDrawer(true)" aria-label="Menü ve Filtreler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-<aside class="drawer" id="drawerPanel"><div class="drawer-head"><h3>Filtreler ve Arşiv</h3><button class="drawer-close" onclick="toggleDrawer(false)">✕</button></div><div class="filter-group"><label>İçerik Ara</label><input type="text" id="searchInput" placeholder="Başlık veya açıklama ara..." oninput="applySearchFilter()" /></div><div id="filterControlsWrap" style="display:none;flex-direction:column;gap:14px;"><div class="filter-group"><label>Ay Seçin</label><select id="monthSelect" onchange="onMonthChange(this.value)"></select></div><div class="filter-group"><label>Hafta Seçin</label><div class="week-list" id="weekTabs"></div></div></div></aside>
-<main><div id="feedContainer"></div><div class="scroll-sentinel" id="scrollSentinel"></div></main>
-<div class="item-modal-backdrop" id="itemModalBackdrop" onclick="if(event.target===this)closeItemModal()">
- <div class="item-modal">
-  <div class="item-modal-head"><h3 id="imTitle">Paylaşım</h3><button class="drawer-close" onclick="closeItemModal()">✕</button></div>
-  <div id="imMediaWrap"></div>
-  <div class="item-modal-body">
-   <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;"><span class="tag" id="imCat"></span><span class="date" id="imDate"></span></div>
-   <div class="item-modal-desc" id="imDesc"></div>
-   <div class="link-copy-row"><input type="text" id="imLinkInput" readonly /><button type="button" class="m-btn" style="padding:6px 12px;font-size:.8rem;" onclick="copyActiveItemLink(this)">Linki Kopyala</button></div>
-   <div class="modal-actions-row">
-    <a class="m-btn primary" id="imOpenBtn" href="#" target="_blank">↗ Aç</a>
-    <a class="m-btn" id="imDownloadBtn" href="#" download>⬇ İndir</a>
-    <button type="button" class="m-btn" id="imShareBtn" onclick="shareActiveItem(this)">🔗 Paylaş</button>
-   </div>
-  </div>
- </div>
-</div>
-<script>
-const INITIAL_POSTS=[{"id":"p_1796757038777","type":"pdf","title":"Yazılı","category":"Ders","desc":"Pdf matematik","relUrl":"media/1796757020145_ufva.pdf","siteUrl":"https://HEKPROYT.github.io/Testing/media/1796757020145_ufva.pdf","fileName":"IQ Yayınları 8.Sınıf Gölge Deneme_1.pdf","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","timestamp":1796757038777,"dateStr":"8 Aralık 2026"},{"id":"post_1796755871023","type":"image","title":"Test sayfa","category":"Genel","desc":"Test sayfası boş beyaz","siteUrl":"https://HEKPROYT.github.io/Testing/media/2026-12/1796755871023_10364.jpg","relUrl":"media/2026-12/1796755871023_10364.jpg","fileName":"10364.jpg","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","createdAt":"2026-12-08T18:51:11.023Z","dateStr":"8 Aralık 2026"}];
-const RENDERED_IDS=new Set(INITIAL_POSTS.map(i=>i.id));
-let monthsIndex=[],allWeeksQueue=[],loadedCount=0,loadedSections=[],isLoadingMore=false,singleFilterPath="",itemsById={},activeModalItem=null;
-function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function toggleDrawer(open){document.getElementById("drawerBackdrop").classList.toggle("open",open);document.getElementById("drawerPanel").classList.toggle("open",open);}
-function getSiteBase(){return new URL("./",window.location.href).toString();}
-function resolveSitePath(relOrUrl){
- if(!relOrUrl)return "";
- if(/^https?:\/\//i.test(relOrUrl))return relOrUrl;
- return getSiteBase()+String(relOrUrl).replace(/^\/+/, "");
-}
-function resolveItemMediaUrl(item){
- if(item.relUrl)return resolveSitePath(item.relUrl);
- if(item.siteUrl)return item.siteUrl;
- return item.rawUrl||"";
-}
-function getShareableUrl(item){
- const u=new URL(getSiteBase());
- u.searchParams.set("p",item.id);
- return u.toString();
-}
-function openItemModal(itemId){
- const item=itemsById[itemId];if(!item)return;
- activeModalItem=item;
- const src=resolveItemMediaUrl(item);
- const shareUrl=getShareableUrl(item);
- document.getElementById("imTitle").textContent=item.title||"Paylaşım";
- document.getElementById("imCat").textContent=item.category||"Paylaşım";
- document.getElementById("imDate").textContent=item.dateStr||"";
- const descEl=document.getElementById("imDesc");
- descEl.textContent=item.desc||"";descEl.style.display=item.desc?"block":"none";
- const mw=document.getElementById("imMediaWrap");
- if(item.type==="video")mw.innerHTML='<div class="item-modal-media"><video src="'+esc(src)+'" controls autoplay playsinline></video></div>';
- else if(item.type==="image")mw.innerHTML='<div class="item-modal-media"><img src="'+esc(src)+'" alt="'+esc(item.title)+'" /></div>';
- else if(item.type==="pdf")mw.innerHTML='<div class="pdf-box"><div style="font-size:2.8rem;">📄</div><div style="font-weight:700;">'+esc(item.fileName||"PDF Belgesi")+'</div></div>';
- else mw.innerHTML="";
- const openBtn=document.getElementById("imOpenBtn");
- const dlBtn=document.getElementById("imDownloadBtn");
- if(src){
-  openBtn.style.display="inline-flex";openBtn.href=src;
-  dlBtn.style.display="inline-flex";dlBtn.href=src;dlBtn.setAttribute("download",item.fileName||"dosya");
- }else{
-  openBtn.style.display="none";dlBtn.style.display="none";
- }
- document.getElementById("imLinkInput").value=shareUrl;
- document.getElementById("itemModalBackdrop").classList.add("open");
-}
-function closeItemModal(){
- document.getElementById("itemModalBackdrop").classList.remove("open");
- document.getElementById("imMediaWrap").innerHTML="";
- activeModalItem=null;
-}
-async function copyActiveItemLink(btn){
- const val=document.getElementById("imLinkInput").value;
- try{await navigator.clipboard.writeText(val);}catch{const inp=document.getElementById("imLinkInput");inp.select();document.execCommand("copy");}
- if(btn){const old=btn.textContent;btn.textContent="Kopyalandı ✓";setTimeout(()=>btn.textContent=old,1500);}
-}
-async function shareActiveItem(btn){
- if(!activeModalItem)return;
- const url=document.getElementById("imLinkInput").value;
- const title=activeModalItem.title||document.title;
- if(navigator.share){
-  try{await navigator.share({title,text:activeModalItem.desc||title,url});return;}catch(e){}
- }
- await copyActiveItemLink(btn);
-}
-async function fetchJsonSmart(relPath){
- const ts=Date.now(),clean=relPath.replace(/^\/+/, "");
- try{const r=await fetch(getSiteBase()+clean+"?t="+ts,{cache:"no-store"});if(r.ok)return await r.json();}catch(e){}
- return null;
-}
-function cardHtml(item){
- itemsById[item.id]=item;
- const src=resolveItemMediaUrl(item);
- let top="";
- if(item.type==="video")top='<div class="media-wrap"><video src="'+esc(src)+'" playsinline preload="metadata"></video></div>';
- else if(item.type==="image")top='<div class="media-wrap"><img src="'+esc(src)+'" alt="'+esc(item.title)+'" loading="lazy" /></div>';
- else if(item.type==="pdf")top='<div class="pdf-box"><div style="font-size:2.4rem;">📄</div><div style="font-weight:700;font-size:.9rem;">'+esc(item.fileName||"PDF Belgesi")+'</div><span class="pdf-btn">Aç / İndir • Paylaş</span></div>';
- return '<article class="card" onclick="openItemModal(\''+esc(item.id)+'\')">'+top+'<div class="card-body"><div class="card-top"><span class="tag">'+esc(item.category||"Paylaşım")+'</span><span class="date">'+esc(item.dateStr||"")+'</span></div><h3>'+esc(item.title||"Duyuru")+'</h3>'+(item.desc?'<p>'+esc(item.desc)+'</p>':"")+'</div></article>';
-}
-function groupItemsToSections(list){
- const groups=[];
- list.forEach(item=>{
-  const mLbl=item.monthLabel||"Güncel";
-  const wLbl=item.weekLabel||"Son Paylaşımlar";
-  let g=groups.find(x=>x.monthLabel===mLbl&&x.weekLabel===wLbl);
-  if(!g){g={monthLabel:mLbl,weekLabel:wLbl,items:[]};groups.push(g);}
-  g.items.push(item);
- });
- return groups;
-}
-function renderFeed(){
- const container=document.getElementById("feedContainer");
- const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();
- let html="";
- loadedSections.forEach(sec=>{
-  const filtered=q?sec.items.filter(i=>((i.title||"")+" "+(i.desc||"")+" "+(i.category||"")).toLowerCase().includes(q)):sec.items;
-  if(!filtered.length)return;
-  html+='<section class="section-block"><div class="section-head"><h2>'+esc(sec.monthLabel)+'</h2><span>• '+esc(sec.weekLabel)+'</span></div><div class="grid">'+filtered.map(cardHtml).join("")+'</div></section>';
- });
- container.innerHTML=html||'<div class="empty">Gösterilecek paylaşım bulunamadı.</div>';
-}
-function applySearchFilter(){renderFeed();}
-async function loadNextWeekBatch(){
- if(singleFilterPath||isLoadingMore||loadedCount>=allWeeksQueue.length)return;
- isLoadingMore=true;
- const sen=document.getElementById("scrollSentinel");
- sen.textContent="Eski paylaşımlar yükleniyor...";
- const meta=allWeeksQueue[loadedCount++];
- const rawItems=(await fetchJsonSmart(meta.path))||[];
- const olderOnly=rawItems.filter(it=>!RENDERED_IDS.has(it.id));
- olderOnly.forEach(it=>RENDERED_IDS.add(it.id));
- if(olderOnly.length){
-  const existingSec=loadedSections.find(s=>s.monthLabel===meta.monthLabel&&s.weekLabel===meta.weekLabel);
-  if(existingSec)existingSec.items.push(...olderOnly);
-  else loadedSections.push({monthLabel:meta.monthLabel,weekLabel:meta.weekLabel,items:olderOnly});
-  renderFeed();
- }
- sen.textContent=loadedCount<allWeeksQueue.length?"Daha eski haftalar için aşağı kaydırın...":"";
- isLoadingMore=false;
- if(loadedCount<allWeeksQueue.length&&(!olderOnly.length||document.body.offsetHeight<=window.innerHeight+120))await loadNextWeekBatch();
-}
-async function selectSpecificWeek(weekObj,btnEl){
- document.querySelectorAll(".week-btn").forEach(b=>b.classList.remove("active"));
- if(btnEl)btnEl.classList.add("active");
- if(!weekObj){
-  singleFilterPath="";RENDERED_IDS.clear();INITIAL_POSTS.forEach(i=>RENDERED_IDS.add(i.id));
-  loadedSections=groupItemsToSections(INITIAL_POSTS);loadedCount=0;renderFeed();
-  document.getElementById("scrollSentinel").style.display="block";
-  toggleDrawer(false);return;
- }
- singleFilterPath=weekObj.path;
- document.getElementById("scrollSentinel").style.display="none";
- const items=(await fetchJsonSmart(weekObj.path))||[];
- loadedSections=[{monthLabel:weekObj.monthLabel,weekLabel:weekObj.label,items}];
- renderFeed();
- toggleDrawer(false);
-}
-async function onMonthChange(monthKey){
- const tabsEl=document.getElementById("weekTabs");
- if(monthKey==="ALL"){
-  tabsEl.innerHTML='<button class="week-btn active" onclick="selectSpecificWeek(null,this)">Tüm Zamanlar (Otomatik Akış)</button>';
-  await selectSpecificWeek(null,tabsEl.querySelector(".week-btn"));return;
- }
- const mObj=monthsIndex.find(m=>m.key===monthKey);if(!mObj)return;
- const wData=await fetchJsonSmart(mObj.path||("db/"+mObj.key+"/index.json"));
- const weeks=(wData&&Array.isArray(wData.weeks))?wData.weeks:[];
- tabsEl.innerHTML=weeks.map((w,idx)=>'<button class="week-btn'+(idx===0?" active":"")+'" data-idx="'+idx+'">'+esc(w.label)+'</button>').join("");
- tabsEl.querySelectorAll(".week-btn").forEach((btn,idx)=>{
-  btn.onclick=()=>selectSpecificWeek({path:weeks[idx].path,label:weeks[idx].label,monthLabel:mObj.label},btn);
- });
- if(weeks.length)await selectSpecificWeek({path:weeks[0].path,label:weeks[0].label,monthLabel:mObj.label},tabsEl.querySelector(".week-btn"));
-}
-async function initArchive(){
- if(INITIAL_POSTS.length){
-  loadedSections=groupItemsToSections(INITIAL_POSTS);
-  renderFeed();
-  const targetPost=new URLSearchParams(window.location.search).get("p");
-  if(targetPost&&itemsById[targetPost])openItemModal(targetPost);
- }else{
-  document.getElementById("feedContainer").innerHTML='<div class="empty">Henüz paylaşım eklenmedi.</div>';
- }
- const rootData=await fetchJsonSmart("db/index.json");
- if(rootData&&Array.isArray(rootData.months)&&rootData.months.length){
-  monthsIndex=rootData.months;
-  document.getElementById("filterControlsWrap").style.display="flex";
-  const sel=document.getElementById("monthSelect");
-  sel.innerHTML='<option value="ALL">Tüm Aylar (Aşağı Kaydırdıkça Yükle)</option>'+monthsIndex.map(m=>'<option value="'+esc(m.key)+'">'+esc(m.label)+'</option>').join("");
-  for(const m of monthsIndex){
-   const mData=await fetchJsonSmart(m.path||("db/"+m.key+"/index.json"));
-   const weeks=(mData&&Array.isArray(mData.weeks))?mData.weeks:[];
-   weeks.forEach(w=>allWeeksQueue.push({monthKey:m.key,monthLabel:m.label,weekLabel:w.label,path:w.path}));
-  }
-  document.getElementById("weekTabs").innerHTML='<button class="week-btn active" onclick="selectSpecificWeek(null,this)">Tüm Zamanlar (Otomatik Akış)</button>';
-  window.addEventListener("scroll",()=>{if(window.innerHeight+window.scrollY>=document.body.offsetHeight-260)loadNextWeekBatch();});
-  if(document.body.offsetHeight<=window.innerHeight+120)await loadNextWeekBatch();
- }
-}
-initArchive();
-</script>
-<!-- PRYVA-WIDGET:START -->
+  <div class="site-banner" style="height:220px; background-image:url('https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg')"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <img src="https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png" alt="Logo" class="site-logo" />
+        <div>
+          <div class="site-title">Test Pages</div>
+          <div class="site-sub">Güncel duyurular, belgeler ve medya arşivi</div>
+        </div>
+      </div>
+      <input type="search" id="searchBox" class="search-input" placeholder="Paylaşımlarda ara..." oninput="renderFeed()" />
+    </div>
+  </header>
+  <main class="main-wrap">
+    <div id="catBar" class="filter-bar"></div>
+    <div id="feedGrid" class="feed-grid"></div>
+  </main>
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt="" /></div>
+  <!-- PRYVA-WIDGET:START -->
 <div id="pryva-widget"></div>
 
 <template id="pw-tpl">
@@ -981,280 +783,229 @@ const boot = () => {
           const resBody = x.done
             ? (cached ? `<div class="pyres-val">${esc(cached)}</div>` : `<div class="pyres-val ld">Hesaplanıyor…</div>`)
             : `<div class="pyres-val ld">Hesaplanıyor…</div>`;
-          const verifyBtnHtml = x.done ? `<button class="vbtn" data-vf="${k}">✓ Doğrula</button>` : "";
-          const codeBox = x.done
-            ? `<div class="cbk py-hidden"><div class="h"><span>${esc(x.file || "python")}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">İndir</button></div><pre>${esc(x.code)}</pre></div>`
-            : "";
-          h += `<div class="pyres" ${x.done ? `data-py-idx="${k}"` : ""}><div class="pyres-row">${resBody}${verifyBtnHtml}</div>${codeBox}</div>`;
+          h += `<div class="pyres" data-py-idx="${k}"${cached ? ' data-done="1"' : ""}><div class="pyres-row">${resBody}<button class="ab" data-cp-py="${k}">Kopyala</button></div></div>`;
+          h += `<div class="cbk py-hidden"><div class="h"><span>${esc(fname(x))}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">↓ İndir</button></div><pre>${esc(x.code)}</pre></div>`;
         } else {
-          h += `<div class="cbk"><div class="h"><span>${esc(x.file || x.lang)}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">İndir</button></div><pre>${esc(x.code)}</pre></div>`;
+          h += `<div class="cbk"><div class="h"><span>${esc(fname(x))}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">↓ İndir</button></div><pre>${esc(x.code)}</pre></div>`;
         }
       }
       last = re.lastIndex;
     }
-    return { h: h + inl(t.slice(last)), b };
+    h += inl(t.slice(last));
+    return { h, b };
   }
 
-  ms.addEventListener("click", async e => {
-    const el = e.target.closest(".m"); if (!el || !el._b) return;
-    const t = e.target.closest("button"); if (!t) return;
-    const D = t.dataset;
-    if (D.png) savePng(el._b[+D.png].code);
-    else if (D.svg) dl("pryva-resim.svg", svgFix(el._b[+D.svg].code).n, "image/svg+xml");
-    else if (D.dl) { const x = el._b[+D.dl]; dl(fname(x), x.code); }
-    else if (D.cp) {
-      const c = el._b[+D.cp].code;
-      try { await navigator.clipboard.writeText(c); }
-      catch {
-        const a = document.createElement("textarea");
-        a.value = c; document.body.appendChild(a); a.select();
-        document.execCommand("copy"); a.remove();
-      }
-      t.textContent = "Kopyalandı ✓";
-      setTimeout(() => t.textContent = "Kopyala", 1400);
-    } else if (D.vf !== undefined) {
-      if (busy) return;
-      const item = el._b[+D.vf];
-      const pyCode = item.code;
-      const pyResult = item.output || pyOutCache.get(pyCode.trim()) || "(Hesaplanmadı)";
-      t.disabled = true;
-      t.classList.add("ok");
-      t.textContent = "Doğrulanıyor…";
-      await go({
-        displayText: "✓ Sonuç doğrulansın",
-        promptText: `Aşağıdaki Python kodu çalıştırıldı ve ekrana "${pyResult}" sonucunu bastı. Formülü, mantığı ve bu çıktının doğruluğunu bir kez daha kontrol et. Doğruysa onaylayıp kısa ve net açıkla, hata varsa düzelt:\n\n\`\`\`python\n${pyCode}\n\`\`\``,
-        isVerify: true,
-        verifyBtn: t
-      });
-    }
-  });
+  const paintMsg = (el, t, im, fin) => {
+    const r = parse(t, im, fin);
+    el.innerHTML = r.h;
+    el._b = r.b;
+    if (fin) hydratePythonBlocks(el);
+  };
 
-  function add(role, text, im) {
-    const d = document.createElement("div");
-    d.className = "m " + (role === "user" ? "u" : "a");
-    if (role === "user") d.textContent = text;
-    else {
-      const p = parse(text, im, true);
-      d.innerHTML = p.h;
-      d._b = p.b;
-      hydratePythonBlocks(d);
+  ms.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const box = b.closest(".m");
+    if (!box || !box._b) return;
+    if (b.dataset.cp != null) {
+      const item = box._b[+b.dataset.cp];
+      if (item) { navigator.clipboard?.writeText(item.code); b.textContent = "✓"; setTimeout(() => b.textContent = "Kopyala", 1200); }
+    } else if (b.dataset.cpPy != null) {
+      const item = box._b[+b.dataset.cpPy];
+      const txt = (item && item.output) || b.closest(".pyres")?.querySelector(".pyres-val")?.textContent || "";
+      navigator.clipboard?.writeText(txt);
+      b.textContent = "✓";
+      setTimeout(() => b.textContent = "Kopyala", 1200);
+    } else if (b.dataset.dl != null) {
+      const item = box._b[+b.dataset.dl];
+      if (item) dl(fname(item), item.code);
+    } else if (b.dataset.png != null) {
+      const item = box._b[+b.dataset.png];
+      if (item) savePng(item.code);
+    } else if (b.dataset.svg != null) {
+      const item = box._b[+b.dataset.svg];
+      if (item) dl("pryva-resim.svg", svgFix(item.code).n, "image/svg+xml");
     }
-    ms.appendChild(d);
-    return d;
-  }
+  };
 
-  if (hist.length) {
+  const add = (r, t, im) => {
     hi.style.display = "none";
-    hist.forEach(m => add(m.role, m.content, m.im));
+    const d = document.createElement("div");
+    d.className = "m " + (r === "user" ? "u" : "a");
+    r === "user" ? (d.textContent = t) : paintMsg(d, t, im, true);
+    ms.appendChild(d);
     toEnd();
-  }
+    return d;
+  };
+  hist.forEach(m => add(m.role, m.content));
 
-  /* ---------- Sohbet Gönderimi ---------- */
   q.oninput = () => {
     q.style.height = "auto";
-    q.style.height = q.scrollHeight + "px";
+    q.style.height = Math.min(q.scrollHeight, 96) + "px";
     sd.disabled = busy ? false : !q.value.trim();
   };
   q.onkeydown = e => {
-    if (e.key === "Enter" && !e.shiftKey && innerWidth > 520) {
-      e.preventDefault();
-      go();
-    }
-    e.stopPropagation();
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
   };
-  sd.onclick = () => busy ? (ctl && ctl.abort()) : go();
+  sd.onclick = () => busy ? ctl?.abort() : send();
 
-  async function go(custom) {
-    const isCustom = custom && typeof custom === "object";
-    const rawInput = isCustom ? custom.promptText : q.value.trim();
-    const visibleText = isCustom ? custom.displayText : rawInput;
-    const isVerify = !!(isCustom && custom.isVerify);
-    const verifyBtn = isCustom ? custom.verifyBtn : null;
+  const IMG_RE = /(resim|görsel|çiz|logo|illüstrasyon|svg|vektör|ikon|poster|afiş)/i;
 
-    if (!rawInput || busy) return;
+  async function send() {
+    const t = q.value.trim();
+    if (!t || busy) return;
+    q.value = "";
+    q.style.height = "auto";
+    const im = IMG_RE.test(t);
+    add("user", t);
+    hist.push({ role: "user", content: t });
+    ls.s(hist);
+    const el = add("assistant", "");
+    el.classList.add("typing");
     busy = true;
-    sd.disabled = false;
-    sd.innerHTML = STOP;
     w.classList.add("busy");
-    wave();
-
-    const im = !isVerify && /(resim|görsel|gorsel|fotoğraf|fotograf|çiz|ciz|logo|illüstrasyon|ilustrasyon|poster|manzara|portre|image|picture|draw|photo)/i.test(rawInput) && !/\b(kod|code|dosya)\b/i.test(rawInput);
-    hi.style.display = "none";
-    if (!isCustom) {
-      q.value = "";
-      q.style.height = "auto";
-    }
-    hist.push({ role: "user", content: rawInput });
-    add("user", visibleText);
-
-    const out = add("ai", "", im);
-    out.classList.add("typing");
-    toEnd();
-
+    sd.innerHTML = STOP;
+    sd.disabled = false;
     ctl = new AbortController();
-    let full = "", timedOut = false, lastT = Date.now();
-    const wd = setInterval(() => { if (Date.now() - lastT > 60000) { timedOut = true; ctl.abort(); } }, 5000);
-
-    const finish = () => {
-      const clean = full.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").replace(TAGS, "").trim();
-      if (!clean) {
-        out.textContent = FAULT;
-        fault(true);
-        if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.classList.remove("ok"); verifyBtn.textContent = "✓ Doğrula"; }
-        return;
-      }
-      fault(false);
-      if (verifyBtn) verifyBtn.textContent = "✓ Doğrulandı";
-      hist.push({ role: "assistant", content: clean, im });
-      const nb = near(), p = parse(full, im, true);
-      out.innerHTML = p.h;
-      out._b = p.b;
-      hydratePythonBlocks(out);
-      if (nb) { toEnd(); setTimeout(toEnd, 150); }
-    };
+    let full = "", ok = false;
 
     try {
-      let userToken = getToken();
-      if (userToken && isJwtExpired(userToken)) {
-        fidLogout(true);
-        userToken = "";
-      }
-      const isSignedIn = !!userToken;
-      const authToken = isSignedIn ? userToken : C.guestToken;
-
-      const standaloneMemoryPrompt = PRYVA_STANDALONE_MEMORY.buildSystemPrompt(isSignedIn);
-      const BT = "```";
-      const widgetRules = isVerify
-        ? `Sen bir doğrulama asistanısın. Kullanıcının gönderdiği Python kodunun ve ürettiği çıktının matematiksel/mantıksal doğruluğunu kontrol et, doğruysa onayla veya hata varsa düzelt. Yeni bir kod bloğu yazmadan doğrudan net doğrulama sonucunu Türkçe olarak açıkla.`
-        : `Sen bir web sitesindeki yüzen sohbet menüsündesin; kullanıcının dilinde, net ve yardımcı cevap ver.
-KURALLAR:
-- Kullanıcı herhangi bir metin, makale, özet, açıklama veya genel soru sorarsa normal metin olarak yanıt ver.
-- Kullanıcı bir matematik işlemi, denklem, fizik/kimya formülü veya sayısal hesaplama sorarsa ASLA cevabı kendi zihninden hesaplayıp yazma! Önce samimi ve kısa bir giriş metni yaz (örneğin: "Merhaba, bu sorunun cevabı:" gibi), hemen ardından hesabı yapıp sonucu ekrana yazdıracak (print) bir ${BT}python kod bloğu yaz. Kodun dışına sayısal sonucu kesinlikle yazma; sonucu sadece Python kodu ekrana yazdıracak.
-- Diğer kod isteklerinde dil etiketli kod bloğu kullan. Kullanıcı bir DOSYA isterse bloğu ${BT}html:index.html gibi dil:dosyaadı.uzantı biçiminde aç.
-- Kullanıcı resim, çizim, logo ya da illüstrasyon isterse tek bir ${BT}resim bloğu içinde eksiksiz SVG yaz. Gerçek bir fotoğraf ya da 3D render gibi görünmeli: viewBox="0 0 1024 1024"; radialGradient/linearGradient ile derinlik; çok katmanlı şekiller; yumuşak gölgeler (feGaussianBlur, feDropShadow); ışık ve yansıma vurguları; feTurbulence dokusu; ince detaylar. Düz veya çocuksu çizme. Dışına en fazla bir kısa cümle yaz.
-- Köşeli parantezli etiket kullanma.`;
-
-      const baseModel = String(C.model || "pryva.gen1.1 Lite").replace(/\.mode\.\d+$/, "");
-      const activeModel = isSignedIn ? baseModel : `${baseModel}.mode.1`;
-
-      const payloadObj = {
-        model: activeModel,
+      const tok = getToken();
+      const signedIn = !!tok && !isJwtExpired(tok);
+      const sysPrompt = PRYVA_STANDALONE_MEMORY.buildSystemPrompt(signedIn);
+      const payload = {
+        model: C.model,
         stream: true,
-        messages: [
-          { role: "system", content: standaloneMemoryPrompt },
-          { role: "system", content: widgetRules },
-          ...hist.slice(isSignedIn ? -20 : -8).map(m => ({ role: m.role, content: m.content }))
-        ]
+        messages: [{ role: "system", content: sysPrompt }, ...hist.slice(-16)]
       };
-
-      if (!isSignedIn) {
-        payloadObj.temperature = 0.25;
-        payloadObj.max_tokens = 650;
-      }
-
-      const headers = {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + authToken
-      };
-
-      const opts = {
-        method: "POST",
-        headers,
-        signal: ctl.signal,
-        body: JSON.stringify(payloadObj)
-      };
-
-      let r = null;
-      let lastFetchErr = null;
-      for (const u of [].concat(C.proxy)) {
+      let res = null;
+      for (const ep of C.proxy) {
         try {
-          r = await fetch(u, opts);
-          if (r) break;
-        } catch (e) {
-          if (e.name === "AbortError") throw e;
-          lastFetchErr = e;
-        }
-      }
-
-      if (!r) {
-        throw new Error(lastFetchErr?.message ? `Ağ hatası: ${lastFetchErr.message}` : "Sunucuya erişilemedi.");
-      }
-
-      if (!r.ok) {
-        let errMsg = `Sunucu hatası (${r.status})`;
-        try {
-          const rawErr = await r.text();
-          const errJson = JSON.parse(rawErr);
-          if (errJson?.error?.message) errMsg = errJson.error.message;
-          else if (errJson?.error && typeof errJson.error === "string") errMsg = errJson.error;
-        } catch {}
-
-        if (r.status === 401 && userToken) {
-          fidLogout(true);
-          errMsg = "Oturum süresi doldu. Misafir moduna geçildi, tekrar gönderebilirsin.";
-        } else if (r.status === 429) {
-          if (!userToken) {
-            showQL("Günlük misafir limitine ulaşıldı. FixingID ile giriş yapın.");
-            showQM(errMsg);
-          } else {
-            showQL(errMsg);
+          const r = await fetch(ep + "/v1/chat/completions", {
+            method: "POST",
+            signal: ctl.signal,
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + (signedIn ? tok : C.guestToken)
+            },
+            body: JSON.stringify(payload)
+          });
+          if (r.status === 429) {
+            showQL("Günlük misafir limitine ulaşıldı.");
+            showQM();
+            throw new Error("LIMIT");
           }
+          if (r.ok && r.body) { res = r; break; }
+        } catch (err) {
+          if (err.name === "AbortError" || err.message === "LIMIT") throw err;
         }
-        throw new Error(errMsg);
       }
+      if (!res) throw new Error(FAULT);
 
-      const rd = r.body.getReader(), dec = new TextDecoder();
+      const rd = res.body.getReader(), dec = new TextDecoder();
       let buf = "";
       while (true) {
         const { done, value } = await rd.read();
         if (done) break;
-        lastT = Date.now();
         buf += dec.decode(value, { stream: true });
-        const ln = buf.split("\n");
-        buf = ln.pop();
-        for (const l of ln) {
-          const line = l.trim();
-          if (!line.startsWith("data:") || line.includes("[DONE]")) continue;
+        const lines = buf.split("\n");
+        buf = lines.pop() || "";
+        for (const line of lines) {
+          const s = line.trim();
+          if (!s.startsWith("data:")) continue;
+          const d = s.slice(5).trim();
+          if (d === "[DONE]") continue;
           try {
-            const parsed = JSON.parse(line.slice(5).trim());
-            if (parsed?.error?.message) throw new Error(parsed.error.message);
-            full += parsed.choices?.[0]?.delta?.content || "";
-          } catch (innerErr) {
-            if (innerErr?.message && !/JSON|Unexpected/.test(innerErr.message)) throw innerErr;
-            continue;
-          }
-          const nb = near(), p = parse(full, im);
-          out.innerHTML = p.h;
-          out._b = p.b;
-          if (nb) toEnd();
+            const j = JSON.parse(d);
+            const delta = j.choices?.[0]?.delta?.content || "";
+            if (delta) {
+              full += delta;
+              paintMsg(el, full, im, false);
+              if (near()) toEnd();
+            }
+          } catch {}
         }
       }
-      finish();
-    } catch (e) {
-      if (full.trim()) {
-        finish();
-      } else {
-        const stop = e.name === "AbortError" && !timedOut;
-        const msg = stop ? "Durduruldu." : (e.message || FAULT);
-        out.textContent = msg;
-        if (!stop) fault(true);
-        if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.classList.remove("ok"); verifyBtn.textContent = "✓ Doğrula"; }
+      ok = true;
+      fault(false);
+    } catch (err) {
+      if (err.name === "AbortError") {
+        ok = !!full;
+      } else if (err.message === "LIMIT") {
+        el.remove();
         hist.pop();
+        ls.s(hist);
+      } else {
+        fault(true);
+        if (!full) el.textContent = FAULT;
       }
+    } finally {
+      el.classList.remove("typing");
+      if (full) {
+        paintMsg(el, full, im, true);
+        if (ok) {
+          hist.push({ role: "assistant", content: full });
+          ls.s(hist);
+        }
+      }
+      busy = false;
+      ctl = null;
+      w.classList.remove("busy");
+      sd.innerHTML = ARROW;
+      sd.disabled = !q.value.trim();
+      if (near()) toEnd();
     }
-
-    clearInterval(wd);
-    out.classList.remove("typing");
-    busy = false;
-    w.classList.remove("busy");
-    sd.innerHTML = ARROW;
-    sd.disabled = !q.value.trim();
-    ls.s(hist);
   }
 };
 
-document.body ? boot() : addEventListener("DOMContentLoaded", boot);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
 </script>
 <!-- PRYVA-WIDGET:END -->
+  <script>
+    const POSTS = [{"id":"p_1796757038777","type":"pdf","title":"Yazılı","category":"Ders","desc":"Pdf matematik","relUrl":"media/1796757020145_ufva.pdf","siteUrl":"https://HEKPROYT.github.io/Testing/media/1796757020145_ufva.pdf","fileName":"IQ Yayınları 8.Sınıf Gölge Deneme_1.pdf","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","timestamp":1796757038777,"dateStr":"8 Aralık 2026"},{"id":"post_1796755871023","type":"image","title":"Test sayfa","category":"Genel","desc":"Test sayfası boş beyaz","siteUrl":"https://HEKPROYT.github.io/Testing/media/2026-12/1796755871023_10364.jpg","relUrl":"media/2026-12/1796755871023_10364.jpg","fileName":"10364.jpg","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","createdAt":"2026-12-08T18:51:11.023Z","dateStr":"8 Aralık 2026"}];
+    let activeCat = "Tümü";
+    const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    function openLb(src) { document.getElementById("lbImg").src = src; document.getElementById("lightbox").classList.add("open"); }
+    function buildCats() {
+      const cats = ["Tümü", ...new Set(POSTS.map(p => p.category || "Genel"))];
+      document.getElementById("catBar").innerHTML = cats.map(c =>
+        '<button class="cat-btn' + (c === activeCat ? " active" : "") + '" onclick="setCat(\'' + esc(c).replace(/'/g, "\\'") + '\')">' + esc(c) + '</button>'
+      ).join("");
+    }
+    function setCat(c) { activeCat = c; buildCats(); renderFeed(); }
+    function renderFeed() {
+      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      const filtered = POSTS.filter(p => {
+        const catOk = activeCat === "Tümü" || (p.category || "Genel") === activeCat;
+        const qOk = !q || (p.title || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      const grid = document.getElementById("feedGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">Gösterilecek paylaşım bulunamadı.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const src = p.relUrl || p.siteUrl || "";
+        let media = "";
+        if (p.type === "image" && src) {
+          media = '<div class="card-media"><img src="' + esc(src) + '" alt="" loading="lazy" onclick="openLb(this.src)" /></div>';
+        } else if (p.type === "video" && src) {
+          media = '<div class="card-media"><video src="' + esc(src) + '" controls preload="metadata"></video></div>';
+        } else if (p.type === "pdf" && src) {
+          media = '<div class="card-media"><div class="pdf-box"><div><div style="font-weight:700;font-size:0.9rem;">📄 ' + esc(p.fileName || "PDF Belgesi") + '</div><div style="font-size:0.78rem;color:var(--muted);">Belgeyi görüntüle veya indir</div></div><a class="pdf-btn" href="' + esc(src) + '" target="_blank" rel="noopener">Aç ↗</a></div></div>';
+        }
+        return '<article class="card">' + media +
+          '<div class="card-body">' +
+            '<div class="card-meta"><span class="card-tag">' + esc(p.category || "Genel") + '</span><span>' + esc(p.dateStr || "") + '</span></div>' +
+            '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+            (p.desc ? '<p class="card-desc">' + esc(p.desc) + '</p>' : "") +
+          '</div></article>';
+      }).join("");
+    }
+    buildCats();
+    renderFeed();
+  </script>
 </body>
 </html>

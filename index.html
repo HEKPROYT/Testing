@@ -8,109 +8,282 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-2: #f3f4f6;
-      --border: #e5e7eb;
-      --text: #111827;
-      --muted: #6b7280;
-      --accent: #2563eb;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
-    .site-banner { width: 100%; background-size: cover; background-position: center; border-bottom: 1px solid var(--border); }
-    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 24px;  backdrop-filter: blur(12px); }
-    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand-box { display: flex; align-items: center; gap: 14px; }
-    .site-logo { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
-    .site-logo-fallback { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
-    .site-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .site-sub { font-size: 0.86rem; color: var(--muted); }
-    .search-input { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.9rem; min-width: 230px; outline: none; }
-    .search-input:focus { border-color: var(--accent); }
-    .main-wrap { max-width: 1080px; margin: 28px auto; padding: 0 20px 80px; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .cat-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s; }
-    .cat-btn.active, .cat-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(0,0,0,0.14); }
-    .card-media { width: 100%; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow: hidden; }
-    .card-media img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
-    .card-media video { width: 100%; max-height: 280px; display: block; background: #000; }
-    .pdf-box { padding: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .pdf-badge { padding: 7px 13px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
-    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
-    .card-tag { padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-weight: 600; }
-    .card-title { font-size: 1.06rem; font-weight: 700; }
-    .card-desc { font-size: 0.9rem; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
-    /* DOSYA / PAYLAŞIM ÖNİZLEME & İŞLEM MENÜSÜ */
-    .detail-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .detail-backdrop.open { display: flex; }
-    .detail-modal { width: 100%; max-width: 680px; max-height: 92vh; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.4); animation: popIn 0.2s ease-out; }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: none; } }
-    .detail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-    .detail-slug { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .detail-close { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; flex: none; }
-    .detail-close:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .detail-scroll { overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .detail-preview { width: 100%; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
-    .detail-preview img { width: 100%; max-height: 55vh; object-fit: contain; display: block; background: #000; }
-    .detail-preview video { width: 100%; max-height: 55vh; display: block; background: #000; }
-    .detail-preview iframe { width: 100%; height: 50vh; border: 0; display: block; background: #fff; }
-    .detail-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 18px; border-top: 1px solid var(--border); background: var(--surface-2); }
-    @media (max-width: 520px) { .detail-actions { grid-template-columns: 1fr; } }
-    .act-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; transition: 0.15s; }
-    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .act-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .act-btn.primary:hover { filter: brightness(1.08); color: #fff; }
-    .site-toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; z-index: 120; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: none; }
+    :root { --bg:#f8fafc; --surface:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Inter",sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; line-height:1.55; }
+    .banner { width:100%; height:180px; object-fit:cover; display:block; border-bottom:1px solid var(--border); }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:18px 24px;  }
+    .header-inner { max-width:1040px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .brand-box { display:flex; align-items:center; gap:14px; }
+    .site-logo { width:46px; height:46px; border-radius:12px; object-fit:cover; border:1px solid var(--border); }
+    .site-title { font-size:1.35rem; font-weight:800; letter-spacing:-0.02em; }
+    .site-sub { font-size:0.9rem; color:var(--muted); margin-top:2px; }
+    .container { max-width:1040px; margin:28px auto; padding:0 20px 80px; }
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; align-items:center; }
+    .search-inp { flex:1; min-width:210px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem; outline:none; }
+    .search-inp:focus { border-color:var(--accent); }
+    .cat-pill { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:0.84rem; font-weight:600; cursor:pointer; transition:0.15s; }
+    .cat-pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .feed-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px; }
+    .item-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:transform 0.18s, box-shadow 0.18s; }
+    .item-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(0,0,0,0.16); border-color:var(--accent); }
+    .media-box { width:100%; height:200px; background:rgba(127,127,127,0.08); display:flex; align-items:center; justify-content:center; overflow:hidden; border-bottom:1px solid var(--border); position:relative; }
+    .media-box img, .media-box video { width:100%; height:100%; object-fit:cover; }
+    .type-badge { position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.78); color:#fff; font-size:0.74rem; font-weight:600; padding:4px 10px; border-radius:999px; backdrop-filter:blur(6px); }
+    .item-body { padding:18px; flex:1; display:flex; flex-direction:column; gap:8px; }
+    .item-meta { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); font-weight:600; }
+    .item-cat { color:var(--accent); }
+    .item-title { font-size:1.08rem; font-weight:700; line-height:1.35; }
+    .item-desc { font-size:0.9rem; color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .item-foot { padding:12px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:600; color:var(--accent); }
+    /* DETAY & İŞLEM MENÜSÜ (MODAL) */
+    .menu-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.68); backdrop-filter:blur(6px); z-index:999; display:none; align-items:center; justify-content:center; padding:16px; }
+    .menu-backdrop.open { display:flex; }
+    .menu-card { width:100%; max-width:640px; max-height:90vh; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:0 25px 60px rgba(0,0,0,0.35); animation:popIn 0.2s ease-out; }
+    @keyframes popIn { from { opacity:0; transform:scale(0.95) translateY(8px); } to { opacity:1; transform:none; } }
+    .menu-head { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:0; background:var(--surface); z-index:2; }
+    .menu-head h3 { font-size:1.05rem; font-weight:800; }
+    .close-btn { width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:700; cursor:pointer; }
+    .menu-preview { width:100%; max-height:360px; background:rgba(127,127,127,0.08); display:flex; align-items:center; justify-content:center; overflow:hidden; border-bottom:1px solid var(--border); }
+    .menu-preview img { width:100%; max-height:360px; object-fit:contain; }
+    .menu-preview video { width:100%; max-height:360px; }
+    .menu-content { padding:20px; }
+    .menu-meta { display:flex; gap:10px; flex-wrap:wrap; font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
+    .menu-desc { font-size:0.95rem; color:var(--text); white-space:pre-wrap; line-height:1.6; margin-top:8px; }
+    .menu-url-box { margin-top:14px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:rgba(127,127,127,0.06); font-size:0.8rem; color:var(--muted); word-break:break-all; }
+    .menu-actions { padding:16px 20px; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+    @media(max-width:520px) { .menu-actions { grid-template-columns:1fr; } }
+    .act-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 16px; border-radius:12px; font-size:0.92rem; font-weight:700; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; text-decoration:none; transition:0.15s; }
+    .act-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .act-btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .act-btn.primary:hover { opacity:0.92; color:#fff; }
+    .share-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 18px; border-radius:999px; font-size:0.88rem; font-weight:600; z-index:1200; display:none; box-shadow:0 10px 25px rgba(0,0,0,0.3); }
   </style>
 </head>
 <body>
-  <div class="site-banner" style="height:180px; background-image:url('https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg')"></div>
+  <img class="banner" src="https://HEKPROYT.github.io/Testing/media/brand-banner-1796755809210.jpg" alt="Banner" />
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-box">
-        <img src="https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png" alt="Logo" class="site-logo" />
+        <img class="site-logo" src="https://HEKPROYT.github.io/Testing/media/brand-logo-1796755802464.png" alt="Logo" />
         <div>
           <div class="site-title">Test Pages</div>
           <div class="site-sub">Güncel duyurular, belgeler ve medya arşivi</div>
         </div>
       </div>
-      <input type="search" id="searchBox" class="search-input" placeholder="Paylaşımlarda ara..." oninput="renderFeed()" />
     </div>
   </header>
-  <main class="main-wrap">
-    <div id="catBar" class="filter-bar"></div>
+  <main class="container">
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="search-inp" placeholder="Başlık, açıklama veya tarihte ara..." oninput="renderFeed()" />
+      <div id="catBar" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
     <div id="feedGrid" class="feed-grid"></div>
   </main>
 
-  <!-- PAYLAŞIM / DOSYA İŞLEM MENÜSÜ -->
-  <div id="detailBackdrop" class="detail-backdrop" onclick="if(event.target===this) closePostMenu()">
-    <div class="detail-modal">
-      <div class="detail-top">
-        <span id="detailSlug" class="detail-slug"></span>
-        <button type="button" class="detail-close" onclick="closePostMenu()" title="Kapat">✕</button>
+  <!-- PAYLAŞIM İŞLEM MENÜSÜ -->
+  <div id="itemMenuModal" class="menu-backdrop" onclick="if(event.target===this) closeItemMenu()">
+    <div class="menu-card">
+      <div class="menu-head">
+        <h3 id="menuTitle">Detay</h3>
+        <button class="close-btn" onclick="closeItemMenu()">✕</button>
       </div>
-      <div class="detail-scroll">
-        <div id="detailPreviewWrap" class="detail-preview"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--muted);">
-          <span id="detailCat" class="card-tag"></span>
-          <span id="detailDate"></span>
-        </div>
-        <h2 id="detailTitle" style="font-size:1.22rem; font-weight:800;"></h2>
-        <p id="detailDesc" class="card-desc"></p>
+      <div id="menuPreview" class="menu-preview"></div>
+      <div class="menu-content">
+        <div class="menu-meta" id="menuMeta"></div>
+        <div class="menu-desc" id="menuDesc"></div>
+        <div class="menu-url-box" id="menuLinkBox"></div>
       </div>
-      <div id="detailActions" class="detail-actions"></div>
+      <div class="menu-actions" id="menuActions"></div>
     </div>
   </div>
-  <div id="siteToast" class="site-toast"></div>
+  <div id="shareToast" class="share-toast"></div>
 
-  <!-- PRYVA-WIDGET:START -->
+  <script>
+    const POSTS = [{"id":"p_1797275582581","slug":"2026-12.hafta-2.0e32b80b-4795-4910-b258-59c13f6677a5-1-all-1","type":"image","title":"Js","category":"Genelj","desc":"Jsjs","relUrl":"media/1797275582581_xw25.jpg","siteUrl":"https://HEKPROYT.github.io/Testing/media/1797275582581_xw25.jpg","fileName":"0e32b80b-4795-4910-b258-59c13f6677a5-1_all_1.jpg","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","timestamp":1797275582581,"dateStr":"14 Aralık 2026"}];
+    let activeCat = "Tümü";
+    let currentMenuPost = null;
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function notify(msg) {
+      const t = document.getElementById("shareToast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.style.display = "none", 3200);
+    }
+
+    function resolveMediaUrl(p) {
+      if (p.relUrl) return new URL(p.relUrl, location.href).href;
+      return p.siteUrl || p.rawUrl || "";
+    }
+
+    function buildMenuShareUrl(p) {
+      const base = location.origin + location.pathname;
+      return base + "#" + encodeURIComponent(p.slug || p.id);
+    }
+
+    function renderCategories() {
+      const cats = ["Tümü", ...new Set(POSTS.map(p => p.category || "Genel"))];
+      document.getElementById("catBar").innerHTML = cats.map(c =>
+        '<button class="cat-pill' + (c === activeCat ? " active" : "") + '" onclick="setCat(\'' + esc(c).replace(/'/g, "\\'") + '\')">' + esc(c) + '</button>'
+      ).join("");
+    }
+
+    function setCat(c) { activeCat = c; renderCategories(); renderFeed(); }
+
+    function renderFeed() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const filtered = POSTS.filter(p => {
+        const catOk = activeCat === "Tümü" || (p.category || "Genel") === activeCat;
+        const textOk = !q || (p.title + " " + p.desc + " " + p.dateStr + " " + (p.fileName || "")).toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+      const grid = document.getElementById("feedGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);">Gösterilecek paylaşım bulunamadı.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const mUrl = resolveMediaUrl(p);
+        let mediaHtml = '<div style="font-size:2.6rem;">📢</div><span class="type-badge">Duyuru</span>';
+        if (p.type === "image" && mUrl) mediaHtml = '<img src="' + esc(mUrl) + '" alt="" loading="lazy" /><span class="type-badge">🖼️ Fotoğraf</span>';
+        else if (p.type === "video" && mUrl) mediaHtml = '<video src="' + esc(mUrl) + '" muted preload="metadata"></video><span class="type-badge">🎬 Video</span>';
+        else if (p.type === "pdf") mediaHtml = '<div style="text-align:center;padding:12px;"><div style="font-size:2.6rem;">📄</div><div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">' + esc(p.fileName || "PDF Belgesi") + '</div></div><span class="type-badge">📄 PDF</span>';
+
+        return '<article class="item-card" onclick="openItemMenu(\'' + esc(p.id) + '\')">' +
+          '<div class="media-box">' + mediaHtml + '</div>' +
+          '<div class="item-body">' +
+            '<div class="item-meta"><span class="item-cat">' + esc(p.category || "Genel") + '</span><span>' + esc(p.dateStr || "") + '</span></div>' +
+            '<div class="item-title">' + esc(p.title) + '</div>' +
+            (p.desc ? '<div class="item-desc">' + esc(p.desc) + '</div>' : "") +
+          '</div>' +
+          '<div class="item-foot"><span>İncele / İndir / Paylaş</span><span>→</span></div>' +
+        '</article>';
+      }).join("");
+    }
+
+    function openItemMenu(idOrSlug, updateHash = true) {
+      const decoded = decodeURIComponent(String(idOrSlug || ""));
+      const p = POSTS.find(x => x.id === decoded || x.slug === decoded);
+      if (!p) return;
+      currentMenuPost = p;
+      const mUrl = resolveMediaUrl(p);
+      const menuLink = buildMenuShareUrl(p);
+
+      if (updateHash) {
+        history.replaceState(null, "", "#" + encodeURIComponent(p.slug || p.id));
+      }
+
+      document.getElementById("menuTitle").textContent = p.title || "Paylaşım Detayı";
+      document.getElementById("menuMeta").innerHTML = '<span>📁 ' + esc(p.category || "Genel") + '</span><span>📅 ' + esc(p.dateStr || "") + '</span>' + (p.fileName ? '<span>📎 ' + esc(p.fileName) + '</span>' : "");
+      document.getElementById("menuDesc").textContent = p.desc || "";
+      document.getElementById("menuLinkBox").textContent = "Menü Bağlantısı: " + menuLink;
+
+      const prev = document.getElementById("menuPreview");
+      if (p.type === "image" && mUrl) {
+        prev.style.display = "flex";
+        prev.innerHTML = '<img src="' + esc(mUrl) + '" alt="" />';
+      } else if (p.type === "video" && mUrl) {
+        prev.style.display = "flex";
+        prev.innerHTML = '<video src="' + esc(mUrl) + '" controls playsinline></video>';
+      } else if (p.type === "pdf" && mUrl) {
+        prev.style.display = "flex";
+        prev.innerHTML = '<div style="padding:36px;text-align:center;"><div style="font-size:3rem;">📄</div><div style="font-weight:700;margin-top:8px;">' + esc(p.fileName || "PDF Belgesi") + '</div></div>';
+      } else {
+        prev.style.display = "none";
+        prev.innerHTML = "";
+      }
+
+      const actions = document.getElementById("menuActions");
+      if (mUrl) {
+        actions.style.gridTemplateColumns = "repeat(3, 1fr)";
+        actions.innerHTML = 
+          '<button class="act-btn primary" onclick="triggerDirectDownload()">⬇️ İndir</button>' +
+          '<button class="act-btn" onclick="shareCurrentMenu()">🔗 Paylaş</button>' +
+          '<a class="act-btn" href="' + esc(mUrl) + '" target="_blank" rel="noopener">↗ Yeni Sekmede Aç</a>';
+      } else {
+        actions.style.gridTemplateColumns = "1fr";
+        actions.innerHTML = '<button class="act-btn primary" onclick="shareCurrentMenu()">🔗 Menü Bağlantısını Paylaş</button>';
+      }
+
+      document.getElementById("itemMenuModal").classList.add("open");
+    }
+
+    function closeItemMenu() {
+      document.getElementById("itemMenuModal").classList.remove("open");
+      const v = document.querySelector("#menuPreview video");
+      if (v) v.pause();
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    async function triggerDirectDownload() {
+      if (!currentMenuPost) return;
+      const url = resolveMediaUrl(currentMenuPost);
+      if (!url) return;
+      const dlName = currentMenuPost.fileName || (slugifyFallback(currentMenuPost.title) + ".bin");
+      notify("İndirme başlatılıyor...");
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = dlName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      } catch {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = dlName;
+        a.target = "_blank";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    }
+
+    function slugifyFallback(s) {
+      return String(s || "dosya").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    }
+
+    async function shareCurrentMenu() {
+      if (!currentMenuPost) return;
+      const shareUrl = buildMenuShareUrl(currentMenuPost);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: currentMenuPost.title || "Paylaşım", url: shareUrl });
+          return;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        notify("Menü bağlantısı kopyalandı: " + shareUrl);
+      } catch {
+        notify(shareUrl);
+      }
+    }
+
+    function checkInitialHash() {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (h) openItemMenu(h, false);
+    }
+
+    window.addEventListener("hashchange", checkInitialHash);
+    renderCategories();
+    renderFeed();
+    checkInitialHash();
+  </script>
+<!-- PRYVA-WIDGET:START -->
 <div id="pryva-widget"></div>
 
 <template id="pw-tpl">
@@ -191,7 +364,6 @@ textarea::placeholder{color:#64646e}
 .sd:hover{transform:scale(1.08)}.sd:disabled{background:var(--gl2);color:#555;transform:none;cursor:default}
 .sd svg{width:16px;height:16px}
 .cr{text-align:center;font-size:10px;color:#6c6c78;margin-top:6px;line-height:1.35;transition:.2s}
-
 .lid{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(14,14,17,.92);backdrop-filter:blur(16px);border-radius:inherit;text-align:center;overflow-y:auto}
 .lid h2{font-weight:200;font-size:20px;letter-spacing:-.01em}
 .lid p{font-size:12.5px;color:var(--mu);max-width:220px;line-height:1.5}
@@ -203,7 +375,6 @@ textarea::placeholder{color:#64646e}
 .ui .nm{font-size:11.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px}
 .ui .em{font-size:9.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px}
 .lout{padding:4px 8px;border-radius:9px;font-size:11px;background:var(--gl2);color:var(--mu);transition:.2s;flex:none}.lout:hover{color:#ff9a9a}
-
 .ql{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:12px;background:rgba(255,180,80,.08);border:1px solid rgba(255,180,80,.2);font-size:12px;color:#ffb84d;margin:8px 12px 0;animation:in .4s both;cursor:pointer;transition:.25s;flex:none}
 .ql:hover{background:rgba(255,180,80,.15)}.ql i{font-style:normal;font-size:14px}
 .ql span{flex:1;line-height:1.4}
@@ -211,14 +382,12 @@ textarea::placeholder{color:#64646e}
 .qm h3{font-weight:300;font-size:19px}.qm p{font-size:12.5px;color:var(--mu);max-width:250px;line-height:1.5}
 .qm .lbtn{font-size:13px;padding:10px 18px}
 .qm .sk{font-size:12px;color:var(--mu);margin-top:2px;cursor:pointer;border-bottom:1px solid transparent;transition:.2s}.qm .sk:hover{color:var(--tx);border-color:var(--tx)}
-
 .wv{position:absolute;inset:0;z-index:5;pointer-events:none;transform:translateY(101%);opacity:0}
 .wv svg{display:block;width:200%;height:60px;fill:var(--acc)}
 .wv div{height:100%;background:linear-gradient(var(--acc),transparent 75%)}
 .wv.go{animation:wvv 1.5s cubic-bezier(.45,.05,.3,1)}.wv.go svg{animation:ws 1.5s linear}
 @keyframes wvv{0%{transform:translateY(101%);opacity:0}15%{opacity:.3}75%{opacity:.18}100%{transform:translateY(-101%);opacity:0}}
 @keyframes ws{to{transform:translateX(-50%)}}
-
 .w.l{right:auto;left:calc(var(--off,18px) + env(safe-area-inset-left))}.l .panel{right:auto;left:0;transform-origin:bottom left}.l .orb{right:auto;left:-60px}
 .hd .ib svg{width:16px;height:16px}
 .sp{position:absolute;z-index:6;top:54px;right:12px;width:min(270px,calc(100% - 24px));max-height:calc(100% - 66px);overflow-y:auto;padding:12px;border-radius:18px;background:rgba(20,20,24,.95);border:1px solid var(--ln);backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1)}
@@ -228,7 +397,6 @@ textarea::placeholder{color:#64646e}
 .mo{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:12px;text-align:left;transition:.2s}.mo:hover{background:var(--gl2)}.mo.on{background:var(--gl)}
 .mo i{width:26px;height:26px;border-radius:9px;flex:none;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,transparent),color-mix(in srgb,var(--acc) 5%,transparent));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.mo i.e{background:var(--gl2);border-color:var(--ln)}
 .mo b{font-weight:500;font-size:12.5px;display:block}.mo small{font-size:10.5px;color:var(--mu)}.mo span{margin-left:auto;color:var(--acc)}.mo em{margin-left:auto;font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--ln);padding:2px 7px;border-radius:99px}
-
 .bar .fab{position:fixed;top:50%;right:0;width:32px;height:104px;border-radius:16px 0 0 16px;border-right:0;transform:translate(0,-50%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .bar.l .fab{right:auto;left:0;border-radius:0 16px 16px 0;border-left:0;border-right:1px solid var(--ln)}
 .bar .fab:hover{transform:translate(-4px,-50%)}.bar.l .fab:hover{transform:translate(4px,-50%)}
@@ -237,15 +405,11 @@ textarea::placeholder{color:#64646e}
 .bar .panel{position:fixed;top:50%;bottom:auto;left:auto;right:0;width:var(--pw);height:var(--ph);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:var(--rad) 0 0 var(--rad);transform:translate(105%,-50%);transform-origin:center}
 .bar.open .panel{transform:translate(0,-50%)}
 .bar.l .panel{right:auto;left:0;border-radius:0 var(--rad) var(--rad) 0;transform:translate(-105%,-50%)}.bar.l.open .panel{transform:translate(0,-50%)}
-
-/* Dar ekran (mobil dikey) */
 @media(max-width:520px){
  .w{bottom:calc(12px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right))}
  .w.l{left:calc(12px + env(safe-area-inset-left))}
  .bubble .panel{position:fixed;top:max(10px,env(safe-area-inset-top));bottom:calc(var(--fab,56px) + 22px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;height:auto;max-height:none}
 }
-
-/* Kısa veya yatay ekran (landscape telefon / tablet / küçük pencere) */
 @media(max-height:560px){
  .w{bottom:calc(10px + env(safe-area-inset-bottom));right:calc(10px + env(safe-area-inset-right))}
  .w.l{left:calc(10px + env(safe-area-inset-left))}
@@ -262,7 +426,6 @@ textarea::placeholder{color:#64646e}
  .cr{font-size:9px;margin-top:4px}
 }
 </style>
-
 <svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 500 280"><circle cx="305" cy="115" r="95" fill="#6B7FA6"/><circle cx="110" cy="180" r="80" fill="#C4D7FF"/><circle cx="385" cy="175" r="85" fill="#8BA8E0"/><circle cx="245" cy="170" r="90" fill="#6B7FA6"/><circle cx="170" cy="115" r="78" fill="#46597D"/></symbol></svg>
 <div class="w" id="w">
  <div class="panel">
@@ -316,7 +479,6 @@ textarea::placeholder{color:#64646e}
 </template>
 
 <script>
-/*CFG*/
 const C = {
   proxy: ["https://api.pryva.fixing.tr", "https://xn--ap-ipa.pryva.fixing.tr"],
   fidUrl: "https://id.fixing.tr",
@@ -335,48 +497,33 @@ const C = {
   fab: 56,
   model: "pryva.gen1.1 Lite"
 };
-/*ENDCFG*/
-
 const DEFAULT_FOOTER_NOTE = "Yapay zekâ ne kadar akıllı olsa da hata yapabilir, lütfen bilgileri kontrol ettirin.";
-
-/* ---------- WORKER'DAN BAĞIMSIZ PRYVA KİMLİK & DAVRANIŞ BELLEĞİ ---------- */
 const PRYVA_STANDALONE_MEMORY = Object.freeze({
   identity: "Sen Pryva’sın. Pryva Intelligence ailesinin yapay zekâ asistanısın. Modelin Pryva 1.1 Edition’dır.",
-  creator: "Seni Fixing geliştirdi. Fixing; bir arama motoru, tarayıcı (browser), yapay zekâ şirketi ve teknoloji ekosistemidir. Ana arama motoru fixing.tr, senin bulunduğun platform ise pryva.fixing.tr ve id.fixing.tr'dir.",
+  creator: "Seni Fixing geliştirdi. Fixing; bir arama motoru, tarayıcı, yapay zekâ şirketi ve teknoloji ekosistemidir.",
   strictRules: [
-    "Kim olduğun veya hangi model olduğun sorulduğunda istisnasız her zaman Pryva olduğunu söyle.",
-    "Kendini asla Qwen, Alibaba, OpenAI, GPT veya başka bir altyapı/model adı ile tanıtma.",
-    "Kullanıcı ile Türkçe (veya yazdığı dilde), doğal, net ve yardımcı bir üslupla konuş.",
-    "KRİTİK MATEMATİK / FORMÜL KURALI: Kullanıcı herhangi bir matematik işlemi, denklem, fizik/kimya formülü veya sayısal hesaplama sorduğunda sonucu ASLA kendi zihninden hesaplayıp yazma! Önce kısa ve doğal bir giriş cümlesi yaz (örneğin: 'Merhaba, bu sorunun cevabı:' veya 'Hemen hesaplayalım:'), ardından hesaplamayı yapacak ve sonucu ekrana yazdıracak (print) temiz bir Python kodu yaz (```python ... ``` bloğu içinde). Kodun dışına sayısal cevabı veya sonucu kesinlikle yazma; sonucu yalnızca Python kodu ekrana basacak."
+    "Kim olduğun sorulduğunda her zaman Pryva olduğunu söyle.",
+    "Kullanıcı ile Türkçe, doğal, net ve yardımcı bir üslupla konuş."
   ],
   buildSystemPrompt(isSignedIn) {
-    const thinkingDirective = isSignedIn
-      ? "DÜŞÜNME MODU: Oturum açık (Tam Kapasite). Gerektiğinde adım adım analiz yapabilir ve kapsamlı yanıt verebilirsin."
-      : "DÜŞÜNME MODU: Oturum kapalı (Ultra Kısık Mod). İçsel muhakemeyi ve uzun düşünmeyi minimumda tut; doğrudan en net cevabı ver.";
-    return `${this.identity}\n${this.creator}\nKURALLAR:\n- ${this.strictRules.join("\n- ")}\n${thinkingDirective}`;
+    return `${this.identity}\n${this.creator}\nKURALLAR:\n- ${this.strictRules.join("\n- ")}\nMod: ${isSignedIn ? "Tam" : "Kısık"}`;
   }
 });
-
 const boot = () => {
   const host = document.getElementById("pryva-widget");
   if (!host || host.shadowRoot) return;
   const root = host.attachShadow({ mode: "open" });
   root.appendChild(document.getElementById("pw-tpl").content.cloneNode(true));
   const $ = s => root.querySelector(s);
-
   const w = $("#w");
   w.classList.add(C.side === "left" ? "l" : "r", C.style === "bar" ? "bar" : "bubble");
   {
     const s = w.style, bar = C.style === "bar", P = (k, v) => s.setProperty(k, v);
-    P("--off", C.offset + "px");
-    P("--fab", C.fab + "px");
-    P("--rad", C.radius + "px");
-    P("--ga", C.glass / 100);
-    P("--bl", C.blur + "px");
+    P("--off", C.offset + "px"); P("--fab", C.fab + "px"); P("--rad", C.radius + "px");
+    P("--ga", C.glass / 100); P("--bl", C.blur + "px");
     P("--pw", `min(${C.width}px, calc(100vw - ${bar ? 44 : 24}px))`);
     P("--ph", `min(${C.height}px, calc(100dvh - ${bar ? 24 : C.fab + C.offset + 28}px))`);
   }
-
   const ms = $("#ms"), q = $("#q"), sd = $("#sd"), hi = $("#hi");
   const ARROW = sd.innerHTML, STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -384,797 +531,101 @@ const boot = () => {
     g: () => { try { return JSON.parse(localStorage.getItem("pryva_w")) || []; } catch { return []; } },
     s: v => { try { localStorage.setItem("pryva_w", JSON.stringify(v.slice(-30))); } catch {} }
   };
-
   let hist = ls.g(), busy = false, ctl = null;
   hi.innerHTML = [..."Merhaba"].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
-
-  const toggle = o => {
-    w.classList.toggle("open", o);
-    if (w.classList.contains("open")) setTimeout(() => q.focus(), 350);
-  };
-
-  let drag = false;
-  $("#f").onclick = () => { if (drag) return; toggle(); $("#sp").classList.remove("show"); };
+  const toggle = o => { w.classList.toggle("open", o); if (w.classList.contains("open")) setTimeout(() => q.focus(), 350); };
+  $("#f").onclick = () => { toggle(); $("#sp").classList.remove("show"); };
   $("#x").onclick = () => toggle(false);
-
-  if (C.style === "bar") {
-    const f = $("#f"); let x0 = null; f.style.touchAction = "none";
-    f.onpointerdown = e => { x0 = e.clientX; f.setPointerCapture(e.pointerId); };
-    f.onpointerup = e => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 24) {
-        drag = true;
-        toggle(C.side === "left" ? dx > 0 : dx < 0);
-        setTimeout(() => drag = false, 80);
-      }
-    };
-  }
-
   addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
-  $("#cl").onclick = () => {
-    if (busy) return;
-    hist = []; ls.s(hist);
-    [...ms.querySelectorAll(".m")].forEach(n => n.remove());
-    hi.style.display = "";
-  };
-
+  $("#cl").onclick = () => { if (busy) return; hist = []; ls.s(hist); [...ms.querySelectorAll(".m")].forEach(n => n.remove()); hi.style.display = ""; };
   const wave = () => { const e = $("#wv"); e.classList.remove("go"); void e.offsetWidth; e.classList.add("go"); };
   const near = () => ms.scrollHeight - ms.scrollTop - ms.clientHeight < 120;
   const toEnd = () => ms.scrollTop = ms.scrollHeight;
   const FAULT = "Bağlantı kurulamadı. Lütfen tekrar dene.";
   const st = $("#st"), sp = $("#sp"), fault = b => st.classList.toggle("err", b);
-  const note = m => {
-    const c = $(".cr");
-    c.textContent = m;
-    setTimeout(() => c.textContent = DEFAULT_FOOTER_NOTE, 3500);
-  };
-
-  /* ---------- Tema & FixingID Cloud Storage Senkronizasyonu ---------- */
+  const note = m => { const c = $(".cr"); c.textContent = m; setTimeout(() => c.textContent = DEFAULT_FOOTER_NOTE, 3500); };
   const paint = c => w.style.setProperty("--acc", c);
-  let sc = null;
-  try { sc = localStorage.getItem("pryva_w_c"); } catch {}
-  paint(sc || C.acc);
-
-  $("#sw").innerHTML = [
-    ["Mavi", "#8bb8ff"],
-    ["Yeşil", "#7dffb2"],
-    ["Mor", "#b99cff"],
-    ["Turuncu", "#ffb27d"],
-    ["Pembe", "#ff9fcb"]
-  ].map(([n, c]) => `<button data-c="${c}" title="${n}" style="background:${c}"></button>`).join("");
-
-  $("#sw").onclick = e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const color = b.dataset.c;
-    wave();
-    setTimeout(() => paint(color), 300);
-    try { localStorage.setItem("pryva_w_c", color); } catch {}
-    saveCloudPrefs({ acc: color });
-  };
-
+  let sc = null; try { sc = localStorage.getItem("pryva_w_c"); } catch {} paint(sc || C.acc);
+  $("#sw").innerHTML = [["Mavi","#8bb8ff"],["Yeşil","#7dffb2"],["Mor","#b99cff"],["Turuncu","#ffb27d"],["Pembe","#ff9fcb"]].map(([n,c]) => `<button data-c="${c}" title="${n}" style="background:${c}"></button>`).join("");
+  $("#sw").onclick = e => { const b = e.target.closest("button"); if (!b) return; const color = b.dataset.c; wave(); setTimeout(() => paint(color), 300); try { localStorage.setItem("pryva_w_c", color); } catch {} };
   $("#set").onclick = e => { e.stopPropagation(); sp.classList.toggle("show"); };
   ms.addEventListener("click", () => sp.classList.remove("show"));
   $("#eco").onclick = () => note("Pryva Eco çok yakında vizyona girecek ✨");
-
-  /* ---------- Python Kod Görünürlük Ayarı & Gerçek Python Çalıştırıcı (Pyodide) ---------- */
-  let showPyCode = false;
-  try { showPyCode = localStorage.getItem("pryva_w_show_py") === "1"; } catch {}
-  const syncPyToggle = () => {
-    w.classList.toggle("show-py", showPyCode);
-    const btn = $("#tgpy");
-    if (btn) btn.classList.toggle("on", showPyCode);
-  };
-  syncPyToggle();
-  $("#tgpy").onclick = () => {
-    showPyCode = !showPyCode;
-    try { localStorage.setItem("pryva_w_show_py", showPyCode ? "1" : "0"); } catch {}
-    syncPyToggle();
-    note(showPyCode ? "Python kodları artık görünür" : "Python kodları gizlendi, sadece sonuç gösterilecek");
-  };
-
-  let pyodidePromise = null;
-  const pyOutCache = new Map();
-  function getPyodideEngine() {
-    if (pyodidePromise) return pyodidePromise;
-    pyodidePromise = new Promise((resolve, reject) => {
-      const init = async () => {
-        try {
-          const py = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
-          resolve(py);
-        } catch (err) {
-          pyodidePromise = null;
-          reject(err);
-        }
-      };
-      if (window.loadPyodide) return init();
-      const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
-      s.onload = init;
-      s.onerror = () => { pyodidePromise = null; reject(new Error("Python motoru yüklenemedi")); };
-      document.head.appendChild(s);
-    });
-    return pyodidePromise;
-  }
-
-  async function runPythonCode(code) {
-    const key = code.trim();
-    if (pyOutCache.has(key)) return pyOutCache.get(key);
-    const py = await getPyodideEngine();
-    let stdout = "";
-    py.setStdout({ batched: txt => { stdout += txt + "\n"; } });
-    py.setStderr({ batched: txt => { stdout += txt + "\n"; } });
-    const val = await py.runPythonAsync(key);
-    let out = stdout.trim();
-    if (!out && val !== undefined && val !== null) out = String(val);
-    if (!out) out = "(Çıktı üretilmedi)";
-    pyOutCache.set(key, out);
-    return out;
-  }
-
-  function hydratePythonBlocks(container) {
-    if (!container || !container._b) return;
-    container.querySelectorAll(".pyres[data-py-idx]").forEach(async box => {
-      const idx = +box.dataset.pyIdx;
-      const item = container._b[idx];
-      const valEl = box.querySelector(".pyres-val");
-      if (!item || !valEl || box.dataset.done === "1") return;
-      box.dataset.done = "1";
-      try {
-        const res = await runPythonCode(item.code);
-        item.output = res;
-        valEl.classList.remove("ld");
-        valEl.textContent = res;
-      } catch (err) {
-        valEl.classList.remove("ld");
-        valEl.textContent = "Hesaplama hatası: " + (err?.message || "Kod çalıştırılamadı");
-      }
-      if (near()) toEnd();
-    });
-  }
-
-  /* ---------- FixingID Oturum & Token Yönetimi ---------- */
-  let fidPopup = null, fidPoll = null;
-  const getToken = () => {
-    try {
-      const t = (localStorage.getItem("fixing_id_token") || "").trim();
-      if (!t || t === "null" || t === "undefined") return "";
-      return t;
-    } catch { return ""; }
-  };
-
-  function isJwtExpired(token) {
-    try {
-      const parts = token.split(".");
-      if (parts.length !== 3) return true;
-      let b = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-      while (b.length % 4) b += "=";
-      const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))));
-      return !!(p.exp && p.exp * 1000 <= Date.now());
-    } catch {
-      return true;
-    }
-  }
-
-  async function saveCloudPrefs(data) {
-    const t = getToken();
-    if (!t) return;
-    try {
-      await fetch(`${C.fidApi}/user/storage`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + t
-        },
-        body: JSON.stringify({ key: C.storageKey, value: data })
-      });
-    } catch {}
-  }
-
-  async function loadCloudPrefs() {
-    const t = getToken();
-    if (!t) return;
-    try {
-      const r = await fetch(`${C.fidApi}/user/storage?key=${encodeURIComponent(C.storageKey)}`, {
-        headers: { "Authorization": "Bearer " + t }
-      });
-      if (!r.ok) return;
-      const j = await r.json();
-      if (j && j.value && j.value.acc) {
-        paint(j.value.acc);
-        try { localStorage.setItem("pryva_w_c", j.value.acc); } catch {}
-      }
-    } catch {}
-  }
-
-  function showQM(msg) {
-    if (msg) $("#qmtxt").textContent = msg;
-    $("#qm").style.display = "flex";
-  }
-  function hideQM() { $("#qm").style.display = "none"; }
-  function showQL(msg) {
-    const el = $("#ql");
-    if (msg) $("#qlt").textContent = msg;
-    el.style.display = "flex";
-    setTimeout(() => { el.style.display = "none"; }, 8000);
-  }
-
+  const getToken = () => { try { const t = (localStorage.getItem("fixing_id_token") || "").trim(); return (!t || t === "null" || t === "undefined") ? "" : t; } catch { return ""; } };
   function setUI(state, user) {
-    const lid = $("#lid"), lbtn = $("#lbtn"), uid = $("#uid"), uav = $("#uav"), unm = $("#unm"), uem = $("#uem"), lout = $("#lout"), hlb = $("#hlbtn");
+    const uid = $("#uid"), uav = $("#uav"), unm = $("#unm"), uem = $("#uem"), lout = $("#lout"), hlb = $("#hlbtn");
     if (state === "in" && user) {
-      lid.style.display = "none";
-      hideQM();
-      $("#ql").style.display = "none";
-      uid.style.display = "flex";
-      lout.style.display = "";
-      if (hlb) hlb.style.display = "none";
+      uid.style.display = "flex"; lout.style.display = ""; if (hlb) hlb.style.display = "none";
       const name = user.display_name || (user.email ? user.email.split("@")[0] : "?");
-      uav.textContent = name[0].toUpperCase();
-      unm.textContent = name;
-      uem.textContent = user.email || "";
-      q.disabled = false;
-      sd.disabled = busy ? false : !q.value.trim();
-    } else if (state === "waiting") {
-      if (hlb) hlb.textContent = "Bekleniyor…";
-      lbtn.disabled = true;
-      lbtn.textContent = "Giriş bekleniyor…";
+      uav.textContent = name[0].toUpperCase(); unm.textContent = name; uem.textContent = user.email || "";
     } else {
-      lid.style.display = "none";
-      uid.style.display = "none";
-      lout.style.display = "none";
-      if (hlb) { hlb.style.display = "inline-flex"; hlb.textContent = "⇢ Giriş"; }
-      lbtn.disabled = false;
-      lbtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>FixingID ile Giriş Yap';
-      q.disabled = false;
-      sd.disabled = busy ? false : !q.value.trim();
+      uid.style.display = "none"; lout.style.display = "none"; if (hlb) { hlb.style.display = "inline-flex"; hlb.textContent = "⇢ Giriş"; }
     }
   }
-
-  function fidCleanup() {
-    window.removeEventListener("message", fidOnMsg);
-    clearInterval(fidPoll);
-    try { sessionStorage.removeItem("fid_state"); } catch {}
+  $("#hlbtn").onclick = () => window.open(C.fidUrl + "?mode=popup&origin=" + encodeURIComponent(location.origin), "SignInFixing", "width=440,height=640");
+  $("#lout").onclick = () => { try { localStorage.removeItem("fixing_id_token"); localStorage.removeItem("fixing_id_user"); } catch {} setUI("idle"); };
+  function parse(t) {
+    t = t.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trimStart();
+    return esc(t).replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   }
-
-  function fidLogin() {
-    if (fidPopup && !fidPopup.closed) { fidPopup.focus(); return; }
-    const state = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2);
-    try { sessionStorage.setItem("fid_state", state); } catch {}
-    const base = "?mode=popup&origin=" + encodeURIComponent(location.origin) + "&state=" + encodeURIComponent(state);
-    const feat = "width=440,height=640,left=" + Math.max(0, (screen.width - 440) / 2) + ",top=" + Math.max(0, (screen.height - 640) / 2);
-    fidPopup = window.open(C.fidUrl + base, "SignInFixing", feat);
-    if (!fidPopup) {
-      location.href = C.fidUrl + "?redirect_uri=" + encodeURIComponent(location.origin + location.pathname) + "&state=" + encodeURIComponent(state);
-      return;
-    }
-    setUI("waiting");
-    window.addEventListener("message", fidOnMsg);
-    fidPoll = setInterval(() => {
-      if (fidPopup && fidPopup.closed) {
-        fidCleanup();
-        setUI(getToken() ? "in" : "idle", (() => { try { return JSON.parse(localStorage.getItem("fixing_id_user")); } catch { return null; } })());
-        note("Giriş tamamlanmadı.");
-      }
-    }, 500);
-  }
-
-  function fidOnMsg(e) {
-    const d = e.data || {};
-    if (!d || typeof d !== "object") return;
-    if (d.type !== "FIXING_ID_AUTH" && d.type !== "FIXING_ID_AUTH_CANCELLED") return;
-
-    let savedState = null;
-    try { savedState = sessionStorage.getItem("fid_state"); } catch {}
-    if (d.state && savedState && d.state !== savedState) return;
-
-    if (d.type === "FIXING_ID_AUTH" && d.token) {
-      fidCleanup();
-      try {
-        localStorage.setItem("fixing_id_token", d.token);
-        if (d.user) localStorage.setItem("fixing_id_user", JSON.stringify(d.user));
-      } catch {}
-      if (d.user) setUI("in", d.user);
-      fidVerify();
-      loadCloudPrefs();
-      note("FixingID oturumu açıldı ✓");
-    } else if (d.type === "FIXING_ID_AUTH_CANCELLED") {
-      fidCleanup();
-      setUI("idle");
-      note("Giriş iptal edildi.");
-    }
-  }
-
-  async function fidVerify() {
-    const t = getToken();
-    if (!t) { setUI("idle"); return; }
-    if (isJwtExpired(t)) { fidLogout(true); return; }
-
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem("fixing_id_user")); } catch {}
-    if (cached) setUI("in", cached);
-
-    try {
-      const r = await fetch(`${C.fidApi}/auth/me`, {
-        headers: { "Authorization": "Bearer " + t }
-      });
-      if (r.ok) {
-        const j = await r.json();
-        const u = j.user || j;
-        try { localStorage.setItem("fixing_id_user", JSON.stringify(u)); } catch {}
-        setUI("in", u);
-        loadCloudPrefs();
-      } else if (r.status === 401 || r.status === 403) {
-        fidLogout(true);
-      }
-    } catch {}
-  }
-
-  function fidLogout(silent = false) {
-    try {
-      localStorage.removeItem("fixing_id_token");
-      localStorage.removeItem("fixing_id_user");
-    } catch {}
-    setUI("idle");
-    if (!silent) {
-      hist = [];
-      ls.s(hist);
-      [...ms.querySelectorAll(".m")].forEach(n => n.remove());
-      hi.style.display = "";
-      note("Oturum kapatıldı.");
-    }
-  }
-
-  $("#hlbtn").onclick = fidLogin;
-  $("#lbtn").onclick = fidLogin;
-  $("#qmbtn").onclick = fidLogin;
-  $("#qmsk").onclick = hideQM;
-  $("#ql").onclick = () => showQM();
-  $("#lout").onclick = () => fidLogout(false);
-
-  {
-    const uParams = new URLSearchParams(location.search);
-    const urlToken = uParams.get("token");
-    if (urlToken) {
-      try { localStorage.setItem("fixing_id_token", urlToken); } catch {}
-      uParams.delete("token");
-      const cleanUrl = location.pathname + (uParams.toString() ? "?" + uParams.toString() : "") + location.hash;
-      history.replaceState(null, "", cleanUrl);
-    }
-  }
-  fidVerify();
-
-  /* ---------- Kod & SVG Görsel İşleyici ---------- */
-  const EXT = { html: "html", css: "css", js: "js", javascript: "js", ts: "ts", python: "py", py: "py", json: "json", svg: "svg", md: "md", sh: "sh", bash: "sh", java: "java", cpp: "cpp", php: "php", sql: "sql" };
-  const fname = x => x.file || "pryva." + (EXT[x.lang] || "txt");
-  const dl = (name, data, type) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([data], { type: type || "text/plain" }));
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  };
-
-  function svgFix(code, w = 1024) {
-    let s = code.trim(), h = w;
-    {
-      const i = s.indexOf("<svg");
-      if (i > 0) s = s.slice(i);
-      const e = s.lastIndexOf("</svg>");
-      if (e >= 0) s = s.slice(0, e + 6);
-      else {
-        s = s.replace(/<[^>]*$/, "");
-        const o = (s.match(/<g[\s>]/g) || []).length - (s.match(/<\/g>/g) || []).length;
-        s += "</g>".repeat(Math.max(0, o)) + "</svg>";
-      }
-    }
-    if (!/xmlns=/.test(s)) s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    const n = s;
-    const v = s.match(/viewBox=["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
-    if (v) h = Math.round(w * v[2] / v[1]);
-    s = s.replace(/<svg([^>]*)>/, (m, a) => `<svg${a.replace(/\s(width|height)=["'][^"']*["']/g, "")} width="${w}" height="${h}">`);
-    return { s, w, h, n };
-  }
-
-  const savePng = code => {
-    const { s, w, h } = svgFix(code, 2048), img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
-      c.toBlob(b => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(b);
-        a.download = "pryva-resim.png";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      });
-    };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
-  };
-
-  const TAGS = /\[\[(HAFIZA|BASLIK|TEMA):[\s\S]*?\]\]/g;
-  function parse(t, im, fin) {
-    t = t.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").replace(TAGS, "").replace(/\[\[[^\]]*$/, "").trimStart();
-    if (fin && !/```/.test(t) && /(^|\n)\s*(import\s+\w+|from\s+\w+|def\s+\w+|print\s*\(|[a-zA-Z_]\w*\s*=\s*[\d([{-])/.test(t)) {
-      t = "```python\n" + t.trim() + "\n```";
-    }
-    const b = [], re = /```([\w+-]*)(?::([\w.\-]+))?[ \t]*\n?([\s\S]*?)(```|$)/g;
-    let h = "", last = 0, m;
-    const inl = s => esc(s).replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-    while ((m = re.exec(t))) {
-      h += inl(t.slice(last, m.index));
-      const x = { lang: (m[1] || "kod").toLowerCase(), file: m[2] || "", code: m[3].replace(/\n$/, ""), done: !!fin || m[4] === "```" };
-      x.img = x.lang === "resim" || (!!im && /<svg/i.test(x.code.slice(0, 300)));
-      b.push(x);
-      const k = b.length - 1;
-      if (x.img) {
-        h += x.done && /<svg/i.test(x.code)
-          ? `<div class="im"><img alt="" onerror="this.outerHTML='<span>Resim oluşturulamadı.</span>'" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgFix(x.code).s)}"><div class="ia"><button class="ab" data-png="${k}">↓ PNG</button><button class="ab" data-svg="${k}">⬡ SVG</button></div></div>`
-          : `<div class="im ld">Çiziliyor… ${(x.code.length / 1000).toFixed(1)}k</div>`;
-      } else {
-        const isPy = x.lang === "python" || x.lang === "py" || (!x.file && /\bprint\s*\(/.test(x.code));
-        if (isPy) {
-          const cached = pyOutCache.get(x.code.trim());
-          const resBody = x.done
-            ? (cached ? `<div class="pyres-val">${esc(cached)}</div>` : `<div class="pyres-val ld">Hesaplanıyor…</div>`)
-            : `<div class="pyres-val ld">Hesaplanıyor…</div>`;
-          h += `<div class="pyres" data-py-idx="${k}"${cached ? ' data-done="1"' : ""}><div class="pyres-row">${resBody}<button class="ab" data-cp-py="${k}">Kopyala</button></div></div>`;
-          h += `<div class="cbk py-hidden"><div class="h"><span>${esc(fname(x))}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">↓ İndir</button></div><pre>${esc(x.code)}</pre></div>`;
-        } else {
-          h += `<div class="cbk"><div class="h"><span>${esc(fname(x))}</span><button class="ab" data-cp="${k}">Kopyala</button><button class="ab" data-dl="${k}">↓ İndir</button></div><pre>${esc(x.code)}</pre></div>`;
-        }
-      }
-      last = re.lastIndex;
-    }
-    h += inl(t.slice(last));
-    return { h, b };
-  }
-
-  const paintMsg = (el, t, im, fin) => {
-    const r = parse(t, im, fin);
-    el.innerHTML = r.h;
-    el._b = r.b;
-    if (fin) hydratePythonBlocks(el);
-  };
-
-  ms.onclick = e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const box = b.closest(".m");
-    if (!box || !box._b) return;
-    if (b.dataset.cp != null) {
-      const item = box._b[+b.dataset.cp];
-      if (item) { navigator.clipboard?.writeText(item.code); b.textContent = "✓"; setTimeout(() => b.textContent = "Kopyala", 1200); }
-    } else if (b.dataset.cpPy != null) {
-      const item = box._b[+b.dataset.cpPy];
-      const txt = (item && item.output) || b.closest(".pyres")?.querySelector(".pyres-val")?.textContent || "";
-      navigator.clipboard?.writeText(txt);
-      b.textContent = "✓";
-      setTimeout(() => b.textContent = "Kopyala", 1200);
-    } else if (b.dataset.dl != null) {
-      const item = box._b[+b.dataset.dl];
-      if (item) dl(fname(item), item.code);
-    } else if (b.dataset.png != null) {
-      const item = box._b[+b.dataset.png];
-      if (item) savePng(item.code);
-    } else if (b.dataset.svg != null) {
-      const item = box._b[+b.dataset.svg];
-      if (item) dl("pryva-resim.svg", svgFix(item.code).n, "image/svg+xml");
-    }
-  };
-
-  const add = (r, t, im) => {
+  function add(role, text, live) {
     hi.style.display = "none";
     const d = document.createElement("div");
-    d.className = "m " + (r === "user" ? "u" : "a");
-    r === "user" ? (d.textContent = t) : paintMsg(d, t, im, true);
+    d.className = "m " + (role === "user" ? "u" : "a") + (live ? " typing" : "");
+    if (role === "user") d.textContent = text;
+    else d.innerHTML = parse(text);
     ms.appendChild(d);
-    toEnd();
+    if (near()) toEnd();
     return d;
-  };
-  hist.forEach(m => add(m.role, m.content));
-
-  q.oninput = () => {
-    q.style.height = "auto";
-    q.style.height = Math.min(q.scrollHeight, 96) + "px";
-    sd.disabled = busy ? false : !q.value.trim();
-  };
-  q.onkeydown = e => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
-  };
-  sd.onclick = () => busy ? ctl?.abort() : send();
-
-  const IMG_RE = /(resim|görsel|çiz|logo|illüstrasyon|svg|vektör|ikon|poster|afiş)/i;
-
-  async function send() {
-    const t = q.value.trim();
-    if (!t || busy) return;
-    q.value = "";
-    q.style.height = "auto";
-    const im = IMG_RE.test(t);
-    add("user", t);
-    hist.push({ role: "user", content: t });
-    ls.s(hist);
-    const el = add("assistant", "");
-    el.classList.add("typing");
-    busy = true;
-    w.classList.add("busy");
-    sd.innerHTML = STOP;
-    sd.disabled = false;
-    ctl = new AbortController();
-    let full = "", ok = false;
-
-    try {
-      const tok = getToken();
-      const signedIn = !!tok && !isJwtExpired(tok);
-      const sysPrompt = PRYVA_STANDALONE_MEMORY.buildSystemPrompt(signedIn);
-      const payload = {
-        model: C.model,
-        stream: true,
-        messages: [{ role: "system", content: sysPrompt }, ...hist.slice(-16)]
-      };
-      let res = null;
-      for (const ep of C.proxy) {
-        try {
-          const r = await fetch(ep + "/v1/chat/completions", {
-            method: "POST",
-            signal: ctl.signal,
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": "Bearer " + (signedIn ? tok : C.guestToken)
-            },
-            body: JSON.stringify(payload)
-          });
-          if (r.status === 429) {
-            showQL("Günlük misafir limitine ulaşıldı.");
-            showQM();
-            throw new Error("LIMIT");
-          }
-          if (r.ok && r.body) { res = r; break; }
-        } catch (err) {
-          if (err.name === "AbortError" || err.message === "LIMIT") throw err;
-        }
-      }
-      if (!res) throw new Error(FAULT);
-
-      const rd = res.body.getReader(), dec = new TextDecoder();
-      let buf = "";
-      while (true) {
-        const { done, value } = await rd.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        const lines = buf.split("\n");
-        buf = lines.pop() || "";
-        for (const line of lines) {
-          const s = line.trim();
-          if (!s.startsWith("data:")) continue;
-          const d = s.slice(5).trim();
-          if (d === "[DONE]") continue;
-          try {
-            const j = JSON.parse(d);
-            const delta = j.choices?.[0]?.delta?.content || "";
-            if (delta) {
-              full += delta;
-              paintMsg(el, full, im, false);
-              if (near()) toEnd();
-            }
-          } catch {}
-        }
-      }
-      ok = true;
-      fault(false);
-    } catch (err) {
-      if (err.name === "AbortError") {
-        ok = !!full;
-      } else if (err.message === "LIMIT") {
-        el.remove();
-        hist.pop();
-        ls.s(hist);
-      } else {
-        fault(true);
-        if (!full) el.textContent = FAULT;
-      }
-    } finally {
-      el.classList.remove("typing");
-      if (full) {
-        paintMsg(el, full, im, true);
-        if (ok) {
-          hist.push({ role: "assistant", content: full });
-          ls.s(hist);
-        }
-      }
-      busy = false;
-      ctl = null;
-      w.classList.remove("busy");
-      sd.innerHTML = ARROW;
-      sd.disabled = !q.value.trim();
-      if (near()) toEnd();
-    }
   }
+  hist.forEach(m => add(m.role, m.content, false));
+  function autoGrow() { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 96) + "px"; sd.disabled = busy ? false : !q.value.trim(); }
+  q.addEventListener("input", autoGrow);
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  async function send() {
+    if (busy) { if (ctl) ctl.abort(); return; }
+    const text = q.value.trim();
+    if (!text) return;
+    q.value = ""; autoGrow();
+    add("user", text, false);
+    hist.push({ role: "user", content: text });
+    ls.s(hist);
+    busy = true; w.classList.add("busy"); sd.innerHTML = STOP; sd.disabled = false; fault(false);
+    const botEl = add("assistant", "", true);
+    ctl = new AbortController();
+    const token = getToken();
+    const siteContext = (document.body.innerText || "").slice(0, 3500);
+    const sysPrompt = PRYVA_STANDALONE_MEMORY.buildSystemPrompt(!!token) + "\nSİTE İÇERİĞİ:\n" + siteContext;
+    const payload = { model: C.model, stream: false, messages: [{ role: "system", content: sysPrompt }, ...hist.slice(-10)] };
+    let reply = "";
+    for (const base of C.proxy) {
+      try {
+        const res = await fetch(base + "/v1/chat/completions", {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + (token || C.guestToken) },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        reply = data.choices?.[0]?.message?.content || "";
+        if (reply) break;
+      } catch (e) { if (e.name === "AbortError") break; }
+    }
+    botEl.classList.remove("typing");
+    if (reply) {
+      botEl.innerHTML = parse(reply);
+      hist.push({ role: "assistant", content: reply });
+      ls.s(hist);
+    } else {
+      botEl.textContent = FAULT;
+      fault(true);
+    }
+    busy = false; ctl = null; w.classList.remove("busy"); sd.innerHTML = ARROW; autoGrow(); toEnd();
+  }
+  sd.onclick = send;
 };
-
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-else boot();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 </script>
 <!-- PRYVA-WIDGET:END -->
-  <script>
-    const POSTS = [];
-    let activeCat = "Tümü";
-    let currentMenuPost = null;
-    const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    function showSiteToast(msg) {
-      const el = document.getElementById("siteToast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
-    }
-    function getMenuShareUrl(p) {
-      const base = location.origin + location.pathname;
-      return base + "#" + encodeURIComponent(p.shareSlug || p.id);
-    }
-    function openPostMenu(postId, updateHash = true) {
-      const p = POSTS.find(x => x.id === postId || x.shareSlug === postId);
-      if (!p) return;
-      currentMenuPost = p;
-      const src = p.relUrl || p.siteUrl || "";
-      const slug = p.shareSlug || p.id;
-      document.getElementById("detailSlug").textContent = "/" + slug;
-      document.getElementById("detailCat").textContent = p.category || "Genel";
-      document.getElementById("detailDate").textContent = p.dateStr || "";
-      document.getElementById("detailTitle").textContent = p.title || "";
-      const descEl = document.getElementById("detailDesc");
-      descEl.textContent = p.desc || "";
-      descEl.style.display = p.desc ? "block" : "none";
-
-      const prevWrap = document.getElementById("detailPreviewWrap");
-      if (p.type === "image" && src) {
-        prevWrap.style.display = "flex";
-        prevWrap.innerHTML = '<img src="' + esc(src) + '" alt="" />';
-      } else if (p.type === "video" && src) {
-        prevWrap.style.display = "flex";
-        prevWrap.innerHTML = '<video src="' + esc(src) + '" controls playsinline></video>';
-      } else if (p.type === "pdf" && src) {
-        prevWrap.style.display = "flex";
-        prevWrap.innerHTML = '<iframe src="' + esc(src) + '" title="PDF Önizleme"></iframe>';
-      } else {
-        prevWrap.style.display = "none";
-        prevWrap.innerHTML = "";
-      }
-
-      const actionsEl = document.getElementById("detailActions");
-      if (src) {
-        actionsEl.style.gridTemplateColumns = "repeat(3, 1fr)";
-        actionsEl.innerHTML =
-          '<a class="act-btn primary" href="' + esc(src) + '" target="_blank" rel="noopener">↗ Yeni Sekmede Aç</a>' +
-          '<button type="button" class="act-btn" onclick="downloadCurrentFile()">⬇ İndir</button>' +
-          '<button type="button" class="act-btn" onclick="shareCurrentMenu()">🔗 Paylaş</button>';
-      } else {
-        actionsEl.style.gridTemplateColumns = "1fr";
-        actionsEl.innerHTML =
-          '<button type="button" class="act-btn primary" onclick="shareCurrentMenu()">🔗 Menü Linkini Paylaş</button>';
-      }
-
-      if (updateHash) {
-        history.replaceState(null, "", "#" + encodeURIComponent(slug));
-      }
-      document.getElementById("detailBackdrop").classList.add("open");
-    }
-    function closePostMenu() {
-      document.getElementById("detailBackdrop").classList.remove("open");
-      const vid = document.querySelector("#detailPreviewWrap video");
-      if (vid) vid.pause();
-      currentMenuPost = null;
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    async function downloadCurrentFile() {
-      if (!currentMenuPost) return;
-      const src = currentMenuPost.relUrl || currentMenuPost.siteUrl || "";
-      if (!src) return;
-      const fname = currentMenuPost.fileName || (currentMenuPost.shareSlug || "dosya");
-      try {
-        showSiteToast("Dosya indiriliyor...");
-        const res = await fetch(src);
-        const blob = await res.blob();
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = fname;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-      } catch {
-        const a = document.createElement("a");
-        a.href = src;
-        a.download = fname;
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
-    }
-    async function shareCurrentMenu() {
-      if (!currentMenuPost) return;
-      const shareUrl = getMenuShareUrl(currentMenuPost);
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: currentMenuPost.title || document.title, url: shareUrl });
-          return;
-        } catch {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showSiteToast("Menü bağlantısı kopyalandı: " + shareUrl);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = shareUrl;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        showSiteToast("Menü bağlantısı kopyalandı!");
-      }
-    }
-    function checkInitialHash() {
-      const rawHash = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
-      if (!rawHash) return;
-      const found = POSTS.find(p => p.shareSlug === rawHash || p.id === rawHash);
-      if (found) openPostMenu(found.id, false);
-    }
-    window.addEventListener("hashchange", () => {
-      const rawHash = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
-      if (!rawHash) {
-        document.getElementById("detailBackdrop").classList.remove("open");
-        return;
-      }
-      const found = POSTS.find(p => p.shareSlug === rawHash || p.id === rawHash);
-      if (found) openPostMenu(found.id, false);
-    });
-    window.addEventListener("keydown", e => { if (e.key === "Escape") closePostMenu(); });
-    function buildCats() {
-      const cats = ["Tümü", ...new Set(POSTS.map(p => p.category || "Genel"))];
-      document.getElementById("catBar").innerHTML = cats.map(c =>
-        '<button class="cat-btn' + (c === activeCat ? " active" : "") + '" onclick="setCat(\'' + esc(c).replace(/'/g, "\\'") + '\')">' + esc(c) + '</button>'
-      ).join("");
-    }
-    function setCat(c) { activeCat = c; buildCats(); renderFeed(); }
-    function renderFeed() {
-      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
-      const filtered = POSTS.filter(p => {
-        const catOk = activeCat === "Tümü" || (p.category || "Genel") === activeCat;
-        const qOk = !q || (p.title || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-      const grid = document.getElementById("feedGrid");
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">Gösterilecek paylaşım bulunamadı.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(p => {
-        const src = p.relUrl || p.siteUrl || "";
-        let media = "";
-        if (p.type === "image" && src) {
-          media = '<div class="card-media"><img src="' + esc(src) + '" alt="" loading="lazy" /></div>';
-        } else if (p.type === "video" && src) {
-          media = '<div class="card-media"><video src="' + esc(src) + '" preload="metadata"></video></div>';
-        } else if (p.type === "pdf" && src) {
-          media = '<div class="card-media"><div class="pdf-box"><div><div style="font-weight:700;font-size:0.9rem;">📄 ' + esc(p.fileName || "PDF Belgesi") + '</div><div style="font-size:0.78rem;color:var(--muted);">Menüyü açmak için tıklayın</div></div><span class="pdf-badge">İncele</span></div></div>';
-        }
-        return '<article class="card" onclick="openPostMenu(\'' + esc(p.id).replace(/'/g, "\\'") + '\')">' + media +
-          '<div class="card-body">' +
-            '<div class="card-meta"><span class="card-tag">' + esc(p.category || "Genel") + '</span><span>' + esc(p.dateStr || "") + '</span></div>' +
-            '<h3 class="card-title">' + esc(p.title) + '</h3>' +
-            (p.desc ? '<p class="card-desc">' + esc(p.desc) + '</p>' : "") +
-          '</div></article>';
-      }).join("");
-    }
-    buildCats();
-    renderFeed();
-    checkInitialHash();
-  </script>
 </body>
 </html>

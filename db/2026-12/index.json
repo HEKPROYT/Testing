@@ -1,0 +1,12 @@
+{
+  "key": "2026-12",
+  "label": "Aralık 2026",
+  "weeks": [
+    {
+      "key": "hafta-2",
+      "label": "2. Hafta",
+      "path": "db/2026-12/hafta-2.json",
+      "count": 1
+    }
+  ]
+}

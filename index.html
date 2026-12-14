@@ -36,7 +36,6 @@
     .item-title { font-size:1.08rem; font-weight:700; line-height:1.35; }
     .item-desc { font-size:0.9rem; color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     .item-foot { padding:12px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:600; color:var(--accent); }
-    /* DETAY & İŞLEM MENÜSÜ (MODAL) */
     .menu-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.68); backdrop-filter:blur(6px); z-index:999; display:none; align-items:center; justify-content:center; padding:16px; }
     .menu-backdrop.open { display:flex; }
     .menu-card { width:100%; max-width:640px; max-height:90vh; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:0 25px 60px rgba(0,0,0,0.35); animation:popIn 0.2s ease-out; }
@@ -100,7 +99,7 @@
   <div id="shareToast" class="share-toast"></div>
 
   <script>
-    const POSTS = [];
+    const POSTS = [{"id":"p_1797276353140","slug":"2026-12.hafta-2.14051","type":"image","title":"Jd","category":"Genel","desc":"Is","relUrl":"media/1797276353138_kc51.jpg","siteUrl":"https://HEKPROYT.github.io/Testing/media/1797276353138_kc51.jpg","fileName":"14051.jpg","monthKey":"2026-12","monthLabel":"Aralık 2026","weekKey":"hafta-2","weekLabel":"2. Hafta","timestamp":1797276353140,"dateStr":"14 Aralık 2026"}];
     let activeCat = "Tümü";
     let currentMenuPost = null;
 
@@ -339,6 +338,8 @@ button,textarea{font:inherit;color:inherit;border:0;background:none;cursor:point
 .pyres-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pyres-val{font:600 15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#9effc6;text-shadow:0 0 14px rgba(125,255,178,.45);word-break:break-word;white-space:pre-wrap}
 .pyres-val.ld{font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:var(--mu);text-shadow:none;animation:bl 1.2s infinite}
+.ai-vfy{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(125,255,178,.28);font-size:12.5px;line-height:1.55;color:#e6fff0;white-space:pre-wrap;word-break:break-word}
+.ai-vfy-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7dffb2;margin-bottom:3px}
 .py-hidden{display:none}
 .w.show-py .py-hidden{display:block;margin-top:8px}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px;border-radius:12px;text-align:left;transition:.2s;margin-bottom:8px;background:var(--gl)}.tg:hover{background:var(--gl2)}
@@ -482,7 +483,7 @@ const PRYVA_STANDALONE_MEMORY = Object.freeze({
     "Kim olduğun veya hangi model olduğun sorulduğunda istisnasız her zaman Pryva olduğunu söyle.",
     "Kendini asla Qwen, Alibaba, OpenAI, GPT veya başka bir altyapı/model adı ile tanıtma.",
     "Kullanıcı ile Türkçe (veya yazdığı dilde), doğal, samimi, akıcı ve yardımcı bir üslupla sohbet et.",
-    "MUTLAK ZORUNLU PYTHON KURALI: Kullanıcı herhangi bir matematik işlemi, sayısal hesaplama, denklem, yüzde, ortalama, yaş/tarih hesabı, mantık bulmacası, fizik/kimya formülü veya sayma sorusu sorduğunda sonucu ASLA kendi zihninden hesaplayıp yazma! Önce kısa ve doğal bir giriş cümlesi yaz (örneğin: 'Hemen Python ile hesaplayalım:'), ardından hesaplamayı yapacak ve sonucu ekrana yazdıracak (print) temiz bir Python kodu yaz (\`\`\`python ... \`\`\` bloğu içinde). Kodun dışına sayısal cevabı veya sonucu kesinlikle yazma; sonucu yalnızca Python kodu ekrana basacak!"
+    "MUTLAK ZORUNLU PYTHON KURALI: Kullanıcı herhangi bir matematik işlemi, sayısal hesaplama, denklem, yüzde, ortalama, yaş/tarih hesabı, mantık bulmacası, fizik/kimya formülü veya sayma sorusu sorduğunda sonucu ASLA kendi zihninden hesaplayıp yazma! Önce kısa ve doğal bir giriş cümlesi yaz (örneğin: 'Hemen hesaplayalım:'), ardından hesaplamayı yapacak ve sonucu ekrana yazdıracak (print) temiz bir Python kodu yaz (\`\`\`python ... \`\`\` bloğu içinde). Kodun dışına sayısal cevabı veya sonucu kesinlikle yazma; sonucu yalnızca Python kodu ekrana basacak!"
   ],
   buildSystemPrompt(isSignedIn) {
     const thinkingDirective = isSignedIn
@@ -535,9 +536,9 @@ const boot = () => {
   ms.addEventListener("click", () => sp.classList.remove("show"));
   $("#eco").onclick = () => note("Pryva Eco çok yakında vizyona girecek ✨");
 
-  /* ---------- Python Kod Görünürlüğü & Pyodide Çalıştırıcı + Doğrula Butonu ---------- */
-  let showPyCode = true;
-  try { const sv = localStorage.getItem("pryva_w_show_py"); if (sv !== null) showPyCode = sv === "1"; } catch {}
+  /* ---------- Python Kod Görünürlüğü (Varsayılan Gizli) & Otomatik Pyodide + AI Doğrulama ---------- */
+  let showPyCode = false;
+  try { showPyCode = localStorage.getItem("pryva_w_show_py") === "1"; } catch {}
   const syncPyToggle = () => {
     w.classList.toggle("show-py", showPyCode);
     const btn = $("#tgpy");
@@ -548,7 +549,7 @@ const boot = () => {
     showPyCode = !showPyCode;
     try { localStorage.setItem("pryva_w_show_py", showPyCode ? "1" : "0"); } catch {}
     syncPyToggle();
-    note(showPyCode ? "Python kodları ve Doğrula butonu görünür" : "Python kodları gizlendi");
+    note(showPyCode ? "Python kodları artık görünür" : "Python kodları gizlendi, sadece cevap gösterilecek");
   };
 
   let pyodidePromise = null;
@@ -572,9 +573,9 @@ const boot = () => {
     return pyodidePromise;
   }
 
-  async function runPythonCode(code, forceRefresh = false) {
+  async function runPythonCode(code) {
     const key = code.trim();
-    if (!forceRefresh && pyOutCache.has(key)) return pyOutCache.get(key);
+    if (pyOutCache.has(key)) return pyOutCache.get(key);
     const py = await getPyodideEngine();
     let stdout = "";
     py.setStdout({ batched: txt => { stdout += txt + "\n"; } });
@@ -587,35 +588,111 @@ const boot = () => {
     return out;
   }
 
-  async function executeBlockAndVerify(container, idx, btnEl, forceRefresh = false) {
+  function hydratePythonBlocks(container) {
+    if (!container || !container._b) return;
+    container.querySelectorAll(".pyres[data-py-idx]").forEach(async box => {
+      const idx = +box.dataset.pyIdx;
+      const item = container._b[idx];
+      const valEl = box.querySelector(".pyres-val");
+      if (!item || !valEl || box.dataset.done === "1") return;
+      box.dataset.done = "1";
+      try {
+        const res = await runPythonCode(item.code);
+        item.output = res;
+        valEl.classList.remove("ld");
+        valEl.textContent = res;
+      } catch (err) {
+        valEl.classList.remove("ld");
+        valEl.textContent = "Hesaplama hatası: " + (err?.message || "Kod çalıştırılamadı");
+      }
+      if (near()) toEnd();
+    });
+  }
+
+  async function verifyWithAiBrain(container, idx, btnEl) {
     const item = container?._b?.[idx];
     if (!item) return;
     const box = container.querySelector(`.pyres[data-py-idx="${idx}"]`);
-    const valEl = box?.querySelector(".pyres-val");
-    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Doğrulanıyor…"; }
-    if (valEl && forceRefresh) { valEl.classList.add("ld"); valEl.textContent = "Python ile doğrulanıyor…"; }
-    try {
-      const res = await runPythonCode(item.code, forceRefresh);
-      item.output = res;
-      if (valEl) { valEl.classList.remove("ld"); valEl.textContent = res; }
-      if (btnEl) { btnEl.disabled = false; btnEl.classList.add("ok"); btnEl.textContent = "✓ Doğrulandı"; }
-    } catch (err) {
-      const errMsg = "Hata: " + (err?.message || "Kod çalıştırılamadı");
-      if (valEl) { valEl.classList.remove("ld"); valEl.textContent = errMsg; }
-      if (btnEl) { btnEl.disabled = false; btnEl.classList.remove("ok"); btnEl.textContent = "↻ Tekrar Doğrula"; }
+    if (!box) return;
+
+    let userQuestion = container.dataset.question || "";
+    if (!userQuestion) {
+      let prev = container.previousElementSibling;
+      while (prev) {
+        if (prev.classList && prev.classList.contains("u")) {
+          userQuestion = prev.textContent.trim();
+          break;
+        }
+        prev = prev.previousElementSibling;
+      }
+    }
+
+    const pyResult = item.output || pyOutCache.get(item.code.trim()) || box.querySelector(".pyres-val")?.textContent || "(Henüz hesaplanmadı)";
+
+    let vfyEl = box.querySelector(".ai-vfy");
+    if (!vfyEl) {
+      vfyEl = document.createElement("div");
+      vfyEl.className = "ai-vfy";
+      box.appendChild(vfyEl);
+    }
+
+    container.querySelectorAll(`.vbtn[data-verify="${idx}"]`).forEach(b => {
+      b.disabled = true;
+      b.textContent = "🧠 AI Analiz Ediyor…";
+    });
+    vfyEl.innerHTML = '<div class="ai-vfy-tag">🧠 Pryva Bağımsız Akıl Denetimi</div><div>Soru, işlemler ve sonuç en baştan analiz ediliyor…</div>';
+    if (near()) toEnd();
+
+    const auditPrompt = [
+      "Sen Pryva denetmenisin. Kullanıcının sorduğu soruyu, yazılan Python işlemini ve ortaya çıkan sonucu kendi aklınla en baştan adım adım çözerek doğrula.",
+      "KURALLAR:",
+      "- Kesinlikle yeni Python kodu yazma; sadece kendi mantığın ve matematiksel bilginle en baştan hesapla.",
+      "- Sorunun ne istediğini, yapılan işlemlerin mantığını ve bulunan sonucun doğru olup olmadığını kısa, net ve anlaşılır şekilde açıkla.",
+      "- Sonuç doğruysa '✅ Doğrulandı:' ile, bir hata varsa '⚠️ Düzeltme:' ile kendi bulduğun doğru sonucu belirt.",
+      "",
+      "KULLANICININ SORUSU: " + (userQuestion || "(Belirtilmedi)"),
+      "YAPILAN PYTHON İŞLEMİ:\n" + item.code,
+      "EKRANDA YAZAN SONUÇ: " + pyResult
+    ].join("\n");
+
+    const token = getToken();
+    const ac = new AbortController();
+    let auditReply = "";
+    const onChunk = partial => {
+      const clean = partial.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
+      vfyEl.innerHTML = '<div class="ai-vfy-tag">🧠 Pryva Bağımsız Akıl Denetimi</div><div>' + esc(clean).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>") + '</div>';
+      if (near()) toEnd();
+    };
+
+    for (const base of C.proxy) {
+      try {
+        auditReply = await tryEndpoint(base, { model: C.model, stream: true, messages: [{ role: "user", content: auditPrompt }] }, token, ac.signal, onChunk);
+        if (auditReply) break;
+      } catch (e) {
+        if (e.message === "QUOTA") break;
+        try {
+          auditReply = await tryEndpoint(base, { model: C.model, stream: false, messages: [{ role: "user", content: auditPrompt }] }, token, ac.signal, onChunk);
+          if (auditReply) break;
+        } catch {}
+      }
+    }
+
+    if (auditReply) {
+      const cleanFinal = auditReply.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
+      vfyEl.innerHTML = '<div class="ai-vfy-tag">🧠 Pryva Bağımsız Akıl Denetimi</div><div>' + esc(cleanFinal).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>") + '</div>';
+      container.querySelectorAll(`.vbtn[data-verify="${idx}"]`).forEach(b => {
+        b.disabled = false;
+        b.classList.add("ok");
+        b.textContent = "✓ AI Doğruladı";
+      });
+    } else {
+      vfyEl.innerHTML = '<div class="ai-vfy-tag">🧠 Pryva Denetimi</div><div>Doğrulama bağlantısı kurulamadı, tekrar deneyin.</div>';
+      container.querySelectorAll(`.vbtn[data-verify="${idx}"]`).forEach(b => {
+        b.disabled = false;
+        b.textContent = "↻ Tekrar Doğrula";
+      });
     }
     if (near()) toEnd();
-  }
-
-  function hydratePythonBlocks(container) {
-    if (!container || !container._b) return;
-    container.querySelectorAll(".pyres[data-py-idx]").forEach(box => {
-      const idx = +box.dataset.pyIdx;
-      if (box.dataset.done === "1") return;
-      box.dataset.done = "1";
-      const vbtn = container.querySelector(`.vbtn[data-verify="${idx}"]`);
-      executeBlockAndVerify(container, idx, vbtn, false);
-    });
   }
 
   /* ---------- FixingID Oturum ---------- */
@@ -637,7 +714,7 @@ const boot = () => {
   $("#lout").onclick = () => { try { localStorage.removeItem("fixing_id_token"); localStorage.removeItem("fixing_id_user"); } catch {} setUI("idle"); };
   try { const u = JSON.parse(localStorage.getItem("fixing_id_user")); if (getToken() && u) setUI("in", u); } catch {}
 
-  /* ---------- Kod Bloğu & Python Doğrula Butonu Ayrıştırıcı ---------- */
+  /* ---------- Kod Bloğu & Python Otomatik Cevap + AI Doğrula Butonu ---------- */
   function parse(t, fin) {
     t = t.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trimStart();
     if (fin && !/\`\`\`/.test(t) && /(^|\n)\s*(import\s+\w+|from\s+\w+|def\s+\w+|print\s*\(|[a-zA-Z_]\w*\s*=\s*[\d([{-])/.test(t)) {
@@ -655,11 +732,11 @@ const boot = () => {
       if (isPy) {
         const cached = pyOutCache.get(x.code.trim());
         const resBody = x.done
-          ? (cached ? `<div class="pyres-val">${esc(cached)}</div>` : `<div class="pyres-val ld">Python ile hesaplanıyor…</div>`)
-          : `<div class="pyres-val ld">Kod hazırlanıyor…</div>`;
+          ? (cached ? `<div class="pyres-val">${esc(cached)}</div>` : `<div class="pyres-val ld">Hesaplanıyor…</div>`)
+          : `<div class="pyres-val ld">Hesaplanıyor…</div>`;
         h += `<div class="pyres" data-py-idx="${k}"><div class="pyres-row">${resBody}<button class="vbtn" data-verify="${k}">▶ Doğrula</button></div></div>`;
       }
-      h += `<div class="cbk ${isPy ? "py-hidden" : ""}"><div class="h"><span>${esc(x.file || x.lang)}</span><button class="ab" data-cp="${k}">Kopyala</button></div><pre>${esc(x.code)}</pre>${isPy ? `<div class="vbar"><span>Python Pyodide Motoru</span><button class="vbtn" data-verify="${k}">▶ Doğrula</button></div>` : ""}</div>`;
+      h += `<div class="cbk ${isPy ? "py-hidden" : ""}"><div class="h"><span>${esc(x.file || x.lang)}</span><button class="ab" data-cp="${k}">Kopyala</button></div><pre>${esc(x.code)}</pre>${isPy ? `<div class="vbar"><span>Python İşlemi</span><button class="vbtn" data-verify="${k}">▶ Doğrula</button></div>` : ""}</div>`;
       last = m.index + m[0].length;
     }
     h += inl(t.slice(last));
@@ -678,14 +755,15 @@ const boot = () => {
         const old = btn.textContent; btn.textContent = "Kopyalandı ✓"; setTimeout(() => btn.textContent = old, 1500);
       } catch {}
     } else if (btn.dataset.verify !== undefined) {
-      executeBlockAndVerify(card, +btn.dataset.verify, btn, true);
+      verifyWithAiBrain(card, +btn.dataset.verify, btn);
     }
   });
 
-  function add(role, text, live) {
+  function add(role, text, live, questionRef = "") {
     hi.style.display = "none";
     const d = document.createElement("div");
     d.className = "m " + (role === "user" ? "u" : "a") + (live ? " typing" : "");
+    if (questionRef) d.dataset.question = questionRef;
     if (role === "user") d.textContent = text;
     else {
       const r = parse(text, !live);
@@ -698,7 +776,11 @@ const boot = () => {
     return d;
   }
 
-  hist.forEach(m => add(m.role, m.content, false));
+  let lastUserQ = "";
+  hist.forEach(m => {
+    if (m.role === "user") lastUserQ = m.content;
+    add(m.role, m.content, false, m.role === "assistant" ? lastUserQ : "");
+  });
   function autoGrow() { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 96) + "px"; sd.disabled = busy ? false : !q.value.trim(); }
   q.addEventListener("input", autoGrow);
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
@@ -752,7 +834,7 @@ const boot = () => {
     hist.push({ role: "user", content: text });
     ls.s(hist);
     busy = true; w.classList.add("busy"); sd.innerHTML = STOP; sd.disabled = false; fault(false);
-    const botEl = add("assistant", "", true);
+    const botEl = add("assistant", "", true, text);
     ctl = new AbortController();
     const token = getToken();
     const siteContext = (document.body.innerText || "").slice(0, 3000);

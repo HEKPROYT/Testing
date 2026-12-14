@@ -1,10 +1,4 @@
 {
-  "updatedAt": 1797257812799,
-  "months": [
-    {
-      "key": "2026-12",
-      "label": "Aralık 2026",
-      "path": "db/2026-12/index.json"
-    }
-  ]
+  "updatedAt": 1797257825026,
+  "months": []
 }
